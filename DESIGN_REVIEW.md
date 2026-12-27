@@ -11,7 +11,7 @@
 |---|---|---:|---:|---:|---:|---|
 | **Pass 1** | Codex `gpt-6.3-astra` | 8.0 / 10 | 7.5 / 10 | 8.0 / 10 | **6.8 / 10** | Missing delete confirmation, Desktop Mode clobbering Remote Play, letterbox touch drift, missing Android Recents/Hide Toolbar/joystick, unmasked token, wrapper-only VM RAM, keymap/macro schema mismatch, artificial CPU floor, missing focus rings. |
 | **Pass 2** | Codex `gpt-6.3-astra` | **8.0 / 10** | **8.0 / 10** | **8.0 / 10** | **7.3 / 10** | **4 RESOLVED · 4 PARTIAL · 0 OPEN.** Caught 4 remaining precision gaps: `egui::Window` non-blocking delete dialog, non-persistent `sysinfo::System` + `5%` CPU floor, inclusive right/bottom touch bounds, and `#818CF8`+white (`2.98:1`) / `#DC3E3E` (`4.37:1`) button contrast. |
-| **Post-Pass-2 Remediation** | Verified in final build | — | — | — | **All 4 Pass 2 gaps closed** | Replaced with blocking `egui::Modal`, persistent `Mutex<sysinfo::System>` + `0.0` floor, exclusive `< width` / `< height` touch clamping, `#0B0D12` on `#818CF8` (`7.1:1`), and `#FFFFFF` on `#B91C1C` (`6.47:1`). |
+| **Pass 3 (Final)** | Codex `gpt-6.3-astra` | **8.0 / 10** | **8.0 / 10** | **8.0 / 10** | **7.75 / 10** | Verified all 4 source remediations (`egui::Modal`, persistent `Mutex<System>` + `0.0` floor, exclusive touch bounds, and WCAG AA/AAA button colors: `#0B0D12` on `#818CF8` = `6.52:1 AA`, `#FFFFFF` on `#B91C1C` = `6.47:1 AA`, hover `#991B1B` = `8.31:1 AAA`). Doc ratios updated to match exact calculations. |
 
 ---
 
@@ -26,7 +26,7 @@
 | 5 | P1 | Exact `ContentScale.Fit` letterbox touch mapping | **RESOLVED** | Exclusive right/bottom bounds + `0..(width-1)` / `0..(height-1)` clamping in `MainActivity.kt` |
 | 6 | P1 | Android Recents, Hide Toolbar, interactive `L` stick, masked token | **RESOLVED** | Verified live on physical Samsung Galaxy S22 Ultra (`evidence/screenshots/redesign_s22_stream.png`) |
 | 7 | P1 | Explicit `Connecting / Live / Reconnecting` states & stale-frame clear | **RESOLVED** | Clears frame after 5 consecutive failures in `MainActivity.kt` |
-| 8 | P2 | WCAG AA/AAA button contrast, focus rings & `40dp`/`48dp` targets | **RESOLVED** | `#0B0D12` on `#818CF8` (`7.1:1`), `#FFFFFF` on `#B91C1C` (`6.47:1`), `resp.has_focus()` Sky Cyan rings (`widgets.rs`), `40dp` toolbar / `48dp` `A/B/X/Y` targets (`MainActivity.kt`) |
+| 8 | P2 | WCAG AA/AAA button contrast, focus rings & `40dp`/`48dp` targets | **RESOLVED** | `#0B0D12` on `#818CF8` (`6.52:1 AA`), `#FFFFFF` on `#B91C1C` (`6.47:1 AA`), hover `#991B1B` (`8.31:1 AAA`), `resp.has_focus()` Sky Cyan rings (`widgets.rs`), `40dp` toolbar / `48dp` `A/B/X/Y` targets (`MainActivity.kt`) |
 
 ---
 

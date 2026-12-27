@@ -14,9 +14,9 @@ All primary text, muted metadata, and interactive button foreground/background p
 | Dark Primary Text on Base | `#F1F5F9` | `#0B0D12` | **17.6:1** | AAA Pass |
 | Dark Primary Text on Surface | `#F1F5F9` | `#161B25` | **15.2:1** | AAA Pass |
 | Dark Muted Metadata on Surface | `#94A3B8` | `#161B25` | **6.1:1** | AA Pass |
-| Primary Button (`Indigo` Dark) | `#0B0D12` | `#818CF8` | **7.1:1** | AAA Pass |
-| Danger Button (`Stop` / `Delete`) | `#FFFFFF` | `#B91C1C` | **6.47:1** | AA / AAA Pass |
-| Danger Button Hover | `#FFFFFF` | `#991B1B` | **8.60:1** | AAA Pass |
+| Primary Button (`Indigo` Dark) | `#0B0D12` | `#818CF8` | **6.52:1** | AA Pass |
+| Danger Button (`Stop` / `Delete`) | `#FFFFFF` | `#B91C1C` | **6.47:1** | AA Pass |
+| Danger Button Hover | `#FFFFFF` | `#991B1B` | **8.31:1** | AAA Pass |
 | Light Primary Text on Surface | `#0F172A` | `#FFFFFF` | **17.8:1** | AAA Pass |
 | Light Muted Text on Surface | `#475569` | `#FFFFFF` | **7.5:1** | AAA Pass |
 | High-Contrast Mode Text | `#FFFFFF` | `#000000` | **21.0:1** | AAA Pass |
