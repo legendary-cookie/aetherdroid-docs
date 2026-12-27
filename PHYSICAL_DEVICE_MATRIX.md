@@ -6,12 +6,11 @@
 
 | Machine | Identifier / IP | OS / Kernel | CPU / GPU / RAM | Status |
 |---|---|---|---|---|
-| **Primary Workstation (`zl-main-desktop`)** | LAN `192.168.88.4` · Tailscale `100.85.14.94` | Windows 11 Pro Build 26300 | AMD Ryzen 7 9700X · AMD Radeon RX 9070 XT · 31.12 GB RAM · WHPX Active | **Verified (Primary Host)** |
+| **Primary Workstation (`zl-main-desktop`)** | LAN `192.168.88.4` · Tailscale `100.85.14.94` | Windows 11 Pro Build 26300 | AMD Ryzen 7 9700X · AMD Radeon RX 9070 XT (`amfrt64.dll` AMF present) · 31.12 GB RAM · WHPX Active | **Verified (Primary Host)** |
 | **Samsung Galaxy S22 Ultra** | ADB `R5CT43RHBYV` (`SM-S908E`) · Wi-Fi `192.168.88.30` | Android 14 (API 34), patch `2024-07-01`, `arm64-v8a`, `verifiedboot=green` | Snapdragon / Adreno (stock locked bootloader) | **Verified Live (USB + Wi-Fi)** |
 | **TrueNAS SCALE (`truenas` / `sg-home-truenas`)** | SSH `truenas` · Tailscale `100.120.13.70` | Linux `6.12.15-production+truenas` x86_64 | NAS host (uptime 3d 28m) | **Verified Read-Only SSH** |
-| **Secondary Windows Laptop (`zl-laptop`)** | Tailscale `100.99.141.92` | Windows (idle) | Identity unconfirmed (could be ASUS TP3407S or Gigabyte G5 KD) | **Untouched (Clean-Room Safety)** |
-| **ASUS TP3407S** | Not confirmed on disposable external SSD boot | Strict Clean-Room Policy | — | **Untouched (Requires External Disposable Windows SSD)** |
-| **Gigabyte G5 KD** | Intel i5-11400H · 16 GB · NVIDIA RTX 3060 | Not confirmed reachable by hostname/IP | — | **Pending Host IP / Identity Confirmation** |
+| **Secondary Windows Laptop (`zl-laptop`)** | Tailscale `100.99.141.92` | Windows (online) | ICMP **4/4 replies, avg `5 ms` RTT, 0% loss**; TCP ports 22/5985/3389 closed/firewalled | **Reachable via Ping; Awaiting Temporary SSH or Local Clean-Room Runner** |
+| **ASUS TP3407S & Gigabyte G5 KD (RTX 3060)** | Ready via `scripts/run_cleanroom_laptop_test.ps1` | Windows | Use `-CleanRoom` on ASUS (auto-deletes temp dir & verifies `Test-Path == False`) | **Runner Ready (0 Files Left Behind on ASUS)** |
 | **Proxmox VE (`pve`)** | Tailscale `100.115.148.44` | Linux | Optional hypervisor | **Untouched (Requires Explicit User Authorization)** |
 
 ## 2. Multi-Machine Topology Validation Matrix (Workstream 12)
