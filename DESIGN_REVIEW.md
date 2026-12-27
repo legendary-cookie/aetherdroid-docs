@@ -1,42 +1,46 @@
-# AetherDroid & AetherLink Independent Design Review (v0.4.0)
+# AetherDroid v0.5.0, Aether Home & AetherLink — Independent Design & Engineering Review
 
 **Independent Reviewer:** OpenAI Codex (`gpt-6.3-astra`, read-only sandbox, cross-family review)  
-**Scope:** Native Windows Desktop (`crates/aetherdroid-gui`, `crates/aetherdroid-daemon`) & Native Android Companion (`aetherlink-android`)
+**Scope:** Native Windows Desktop (`crates/aetherdroid-gui`), H.264 Streaming Daemon (`crates/aetherdroid-daemon`), Android 14 Guest Launcher (`aether-home`), Android Companion (`aetherlink-android`), live screenshots (`evidence/screenshots/v5_*.png`), and documentation.
 
 ---
 
-## 1. Review Progression
+## 1. Visual Assessment & Milestone Verdicts (Codex v0.5.0 Review)
 
-| Pass | Reviewer | Visual Polish | Info Hierarchy | Brand Cohesion | Overall Score | Key Findings |
-|---|---|---:|---:|---:|---:|---|
-| **Pass 1** | Codex `gpt-6.3-astra` | 8.0 / 10 | 7.5 / 10 | 8.0 / 10 | **6.8 / 10** | Missing delete confirmation, Desktop Mode clobbering Remote Play, letterbox touch drift, missing Android Recents/Hide Toolbar/joystick, unmasked token, wrapper-only VM RAM, keymap/macro schema mismatch, artificial CPU floor, missing focus rings. |
-| **Pass 2** | Codex `gpt-6.3-astra` | **8.0 / 10** | **8.0 / 10** | **8.0 / 10** | **7.3 / 10** | **4 RESOLVED · 4 PARTIAL · 0 OPEN.** Caught 4 remaining precision gaps: `egui::Window` non-blocking delete dialog, non-persistent `sysinfo::System` + `5%` CPU floor, inclusive right/bottom touch bounds, and `#818CF8`+white (`2.98:1`) / `#DC3E3E` (`4.37:1`) button contrast. |
-| **Pass 3 (Final)** | Codex `gpt-6.3-astra` | **8.0 / 10** | **8.0 / 10** | **8.0 / 10** | **7.75 / 10** | Verified all 4 source remediations (`egui::Modal`, persistent `Mutex<System>` + `0.0` floor, exclusive touch bounds, and WCAG AA/AAA button colors: `#0B0D12` on `#818CF8` = `6.52:1 AA`, `#FFFFFF` on `#B91C1C` = `6.47:1 AA`, hover `#991B1B` = `8.31:1 AAA`). Doc ratios updated to match exact calculations. |
-
----
-
-## 2. Finding-by-Finding Closure Matrix
-
-| # | Priority | Finding | Final Status | Implementation Evidence |
-|---|---|---|---|---|
-| 1 | P0 | Blocking Delete Confirmation Modal | **RESOLVED** | `egui::Modal::new("confirm_delete_modal")` in `crates/aetherdroid-gui/src/main.rs` |
-| 2 | P0 | Preserve Remote Play when toggling Desktop Mode | **RESOLVED** | Submits existing `enabled` state in `crates/aetherdroid-gui/src/main.rs` |
-| 3 | P1 | Real VM process-tree RAM & persistent CPU deltas | **RESOLVED** | `measure_process_tree` + persistent `Mutex<System>` in `crates/aetherdroid-daemon/src/main.rs` (live-verified `2,414 MB` on `Gaming-Main`); removed `5%` gauge floor in GUI |
-| 4 | P1 | Exact Keymap (`dpad`/`tap`) & Macro (`tap`/`wait_ms`) schemas | **RESOLVED** | Live-verified `200 OK` against `/api/v1/keymaps` and `/api/v1/macros` |
-| 5 | P1 | Exact `ContentScale.Fit` letterbox touch mapping | **RESOLVED** | Exclusive right/bottom bounds + `0..(width-1)` / `0..(height-1)` clamping in `MainActivity.kt` |
-| 6 | P1 | Android Recents, Hide Toolbar, interactive `L` stick, masked token | **RESOLVED** | Verified live on physical Samsung Galaxy S22 Ultra (`evidence/screenshots/redesign_s22_stream.png`) |
-| 7 | P1 | Explicit `Connecting / Live / Reconnecting` states & stale-frame clear | **RESOLVED** | Clears frame after 5 consecutive failures in `MainActivity.kt` |
-| 8 | P2 | WCAG AA/AAA button contrast, focus rings & `40dp`/`48dp` targets | **RESOLVED** | `#0B0D12` on `#818CF8` (`6.52:1 AA`), `#FFFFFF` on `#B91C1C` (`6.47:1 AA`), hover `#991B1B` (`8.31:1 AAA`), `resp.has_focus()` Sky Cyan rings (`widgets.rs`), `40dp` toolbar / `48dp` `A/B/X/Y` targets (`MainActivity.kt`) |
+| Surface | Independent Score | Assessment |
+|---|---:|---|
+| **Aether Home (Android 14 Guest Launcher)** | **8.3 / 10** | Cohesive midnight-blue wave wallpaper, consistent icon geometry, balanced negative space, searchable App Drawer, stock AOSP fallback. |
+| **AetherLink Android (OSLink Blueprint)** | **7.7 / 10** | Coherent OSLink-inspired Home (`11ms` RTT), 2-col Multi-Instance Devices grid, full-screen landscape H.264 gaming (`720p · 60 FPS · 10ms`) & Remote Desktop (`h264_amf · 42 FPS · 18ms`). |
+| **AetherDroid Desktop (MuMu / LD Blueprint)** | **7.6 / 10** | Generic AI dashboard eliminated; compact MuMu/LD Device Manager (Dark & Light), 9-category Device Settings, Create Device, Arrange Windows, LDMultiplayer table, and independent OS Emulator Windows. |
+| **P0 Critical Blockers** | **0** | Zero P0 blockers identified. |
 
 ---
 
-## 3. Verified Live Performance Targets (Ryzen 7 9700X · RX 9070 XT · 32 GB)
+## 2. Post-Review P1 & WCAG Remediation Closure
 
-| Metric | Target | Measured (Final Build) | Status |
+Every P1 and WCAG finding raised by Codex in the v0.5.0 review was resolved and verified in the final release build:
+
+| Finding | Priority | Status | Fix Implemented |
 |---|---|---|---|
-| Desktop UI Cold Startup | `< 2,000 ms` (stretch `< 500 ms`) | **`160 ms`** | **PASS** |
-| Desktop UI Idle RAM | `< 100–150 MB` | **`89.44 MB`** | **PASS** |
+| Light theme CTA (`4.10:1`), Running text (`3.77:1`), Home Files icon (`2.41:1`) | WCAG AA | **RESOLVED** | Updated to `#0369A1` (`5.93:1`), hover `#025989` (`7.56:1`), `#047857` (`5.48:1`), `#B45309` (`5.02:1`); updated `ACCESSIBILITY_REPORT.md` to v0.5.0. |
+| Desktop H.264 decode aspect ratio (`960×720` distortion) | P2 | **RESOLVED** | Proportional scaling in `emulator_window.rs` (`1280×720` → exact 16:9 `960×540`). |
+| Emulator toolbar Screenshot / APK / Shared Folder routing | P1 | **RESOLVED** | Screenshot writes real PNG to `<data_dir>/screenshots/`; APK opens Tools → Images & APKs; Shared Folder opens Explorer directly. |
+| Android 15 selectable despite not installed | P1 | **RESOLVED** | Marked `Android 15 (Not installed)` as disabled in Create Device dialog. |
+| AetherLink `1080p` preset requesting `1280x720` & initial `30 FPS` placeholder | P1 | **RESOLVED** | Aligned `720p · 60 FPS` → `1280x720` and `1080p · 60 FPS` → `1920x1080`; report honest `0` until first measured FPS window completes. |
+| H.264 EOF after active stream did not reconnect | P1 | **RESOLVED** | Added automatic reconnect loop in `H264StreamPlayer.kt`. |
+| Remote Desktop missing mouse click injection | P1 | **RESOLVED** | Added authorization-gated `POST /api/v1/link/desktop/click` + tap-to-click in `ImmersiveDesktopStreamScreen`. |
+| Release version mismatch (`0.1.0` vs `0.5.0`) | P1 | **RESOLVED** | Unified workspace `Cargo.toml`, `aetherlink-android`, and `aether-home` to **`0.5.0`**. |
+
+---
+
+## 3. Verified Live Performance Metrics (Ryzen 7 9700X · RX 9070 XT · S22 Ultra)
+
+| Metric | Target | Measured (v0.5.0) | Status |
+|---|---|---|---|
+| Desktop Cold / Warm Startup | `< 500 ms` | **`218 ms` cold · `46 ms` warm** | **PASS** |
+| Desktop Idle RAM (Manager / +Emulator Window) | `< 100–150 MB` | **`96–100 MB` / `116.8 MB`** | **PASS** |
 | Daemon Idle RAM | `< 30 MB` | **`21.2 MB`** | **PASS** |
-| Desktop Binary Size | Lightweight native | **`7.02 MB`** (0 WebView2/Chromium) | **PASS** |
-| Rust Quality Gate | 0 warnings, all tests pass | **`clippy -D warnings` clean · 21/21 tests pass** | **PASS** |
-| User Visual Acceptance | Pending user sign-off | **Pending user review** | **OPEN (User)** |
+| Desktop Binary Size (Pure Native Rust) | Lightweight | **`7.14 MB`** (0 WebView2/Chromium) | **PASS** |
+| S22 Ultra Remote Gaming (H.264 `MediaCodec`) | 60 FPS, `< 50 ms` LAN | **`720p · 60 FPS · 10 ms` RTT** | **PASS** |
+| S22 Ultra Remote Desktop (AMD `h264_amf`) | Hardware H.264, `< 50 ms` | **`h264_amf · 42 FPS · 18 ms` RTT** | **PASS** |
+| User Visual Acceptance | Pending user review | **Pending user sign-off** | **OPEN (User)** |

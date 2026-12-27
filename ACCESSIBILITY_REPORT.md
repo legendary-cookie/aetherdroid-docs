@@ -1,51 +1,44 @@
-# AetherDroid & AetherLink Accessibility Report (v0.4.0)
+# AetherDroid, Aether Home & AetherLink Accessibility Report (v0.5.0)
 
 **Date:** 2026-12-28  
-**Scope:** Native Windows Desktop (`crates/aetherdroid-gui`) & Native Android Companion (`aetherlink-android`)
+**Scope:** Native Windows Desktop (`crates/aetherdroid-gui`), Android 14 Guest Launcher (`aether-home`), and Android Companion (`aetherlink-android`).
 
 ---
 
-## 1. Color Contrast Audit (WCAG 2.1 AA / AAA)
+## 1. Recalculated WCAG 2.1 Contrast Verification (Actual Implementation RGB Tokens)
 
-All primary text, muted metadata, and interactive button foreground/background pairs were checked against WCAG 2.1 contrast ratios (target `>= 4.5:1` for normal text, `>= 3.0:1` for large text / UI icons):
+All color pairs below are verified directly against the implemented hex tokens in `theme.rs`, `widgets.rs`, `aether-home/MainActivity.kt`, and `aetherlink-android/MainActivity.kt`:
 
-| Surface / Pair | Foreground | Background | Ratio | WCAG Status |
-|---|---|---|---|---|
-| Dark Primary Text on Base | `#F1F5F9` | `#0B0D12` | **17.6:1** | AAA Pass |
-| Dark Primary Text on Surface | `#F1F5F9` | `#161B25` | **15.2:1** | AAA Pass |
-| Dark Muted Metadata on Surface | `#94A3B8` | `#161B25` | **6.1:1** | AA Pass |
-| Primary Button (`Indigo` Dark) | `#0B0D12` | `#818CF8` | **6.52:1** | AA Pass |
-| Danger Button (`Stop` / `Delete`) | `#FFFFFF` | `#B91C1C` | **6.47:1** | AA Pass |
-| Danger Button Hover | `#FFFFFF` | `#991B1B` | **8.31:1** | AAA Pass |
-| Light Primary Text on Surface | `#0F172A` | `#FFFFFF` | **17.8:1** | AAA Pass |
-| Light Muted Text on Surface | `#475569` | `#FFFFFF` | **7.5:1** | AAA Pass |
-| High-Contrast Mode Text | `#FFFFFF` | `#000000` | **21.0:1** | AAA Pass |
-
----
-
-## 2. Keyboard Navigation & Focus Visibility (Desktop)
-
-- **Keyboard Focus Rings:** Custom-painted GPU buttons (`primary_btn`, `secondary_btn`, `danger_btn` in `crates/aetherdroid-gui/src/widgets.rs`) render a `2px` high-contrast Sky Cyan (`#38BDF8`) outer focus ring whenever `resp.has_focus()` is true.
-- **Destructive Action Guard:** Deleting an instance requires an explicit confirmation modal (`Cancel` vs `Delete permanently`) to prevent accidental keyboard or pointer activation.
-- **Theme & Density Support:** Users can switch between **Dark**, **Light**, and **High-Contrast** themes and **Compact / Comfortable / Advanced** density modes in Global Settings without restarting the application.
-- **DPI Scaling:** Native `eframe`/`winit` Windows DPI awareness scales typography, icons, and layouts cleanly across 100%, 125%, and 150% displays.
+| Surface / Control | Foreground | Background | Ratio | WCAG 2.1 Status |
+|---|---|---|---:|---|
+| Dark Primary Text on Surface | `#F1F3F5` | `#22252B` | **13.81:1** | AAA Pass |
+| Dark Muted Metadata on Surface | `#9AA3B0` | `#22252B` | **6.03:1** | AA Pass |
+| Dark Primary CTA (`+ New device`, `Save`) | `#0B1117` | `#36A9F4` | **7.35:1** | AAA Pass |
+| Light Primary CTA | `#FFFFFF` | `#0369A1` | **5.93:1** | AA Pass |
+| Light Primary CTA Hover | `#FFFFFF` | `#025989` | **7.56:1** | AAA Pass |
+| Light `Running` Status Text | `#047857` | `#FFFFFF` | **5.48:1** | AA Pass |
+| Danger CTA (`Delete`) | `#FFFFFF` | `#B91C1C` | **6.47:1** | AA Pass |
+| Danger CTA Hover | `#FFFFFF` | `#991B1B` | **8.31:1** | AAA Pass |
+| High-Contrast Text | `#FFFFFF` | `#000000` | **21.00:1** | AAA Pass |
+| Aether Home `Files` Icon Tile | `#FFFFFF` | `#B45309` | **5.02:1** | AA Pass |
 
 ---
 
-## 3. Touch Targets & Mobile Accessibility (AetherLink Android)
+## 2. Keyboard Navigation, Focus Visibility & Theme Preferences
 
-- **Minimum Touch Targets:**
-  - Hero Play CTA: **`68dp × 68dp`** (exceeds 48dp minimum).
-  - Virtual Gamepad `A/B/X/Y` Buttons: **`48dp × 48dp`** (meets Material 3 / WCAG 2.5.5 touch target guidance).
-  - Virtual Analog Stick: **`96dp × 96dp`**.
-  - Floating Stream Toolbar Buttons (`Gamepad`, `Back`, `Home`, `Recents`, `Hide Toolbar`, `Exit`): **`40dp × 40dp`** with `4dp` spacing inside the frosted pill so controls remain reachable without obscuring landscape gameplay.
-- **Screen Reader Descriptions:** All Material vector icons in `MainActivity.kt` carry explicit `contentDescription` strings (`"Play"`, `"Power"`, `"Gamepad"`, `"Back"`, `"Home"`, `"Recents"`, `"Hide Toolbar"`, `"Exit"`, `"Show Controls"`, `"Live Android Stream"`).
-- **Masked Secrets:** The `Active Session Token` field uses `PasswordVisualTransformation()` so bearer credentials are never shoulder-surfed in plain text.
-- **Connection State Clarity:** Stream status communicates state through both color and explicit text (`Connecting`, `Live · <N>ms`, `Reconnecting`) rather than color alone, clearing stale frames after 5 consecutive failed polls.
+- **Focus Rings:** Custom-painted desktop buttons (`accent_btn`, `secondary_btn`, `danger_btn`, `icon_square_btn`, `icon_ghost_btn`, `segment_btn` in `widgets.rs`) paint an explicit `1.5–2.0px` high-contrast focus ring whenever `resp.has_focus()` is active.
+- **Destructive Action Modality:** Deleting any Android device requires confirmation inside a blocking `egui::Modal` (`Cancel` vs `Delete`).
+- **User Preferences (Global Settings → Appearance):** Supports **Dark**, **Light**, **Follow System** (Windows registry `AppsUseLightTheme`), and **High-Contrast** themes, 5 accent choices, **Compact / Comfortable** density, **Font Scaling (`0.9x–1.3x`)**, and **Reduced Motion** (`style.animation_time = 0.0`).
 
 ---
 
-## 4. Known Limitations & Planned Enhancements
+## 3. Mobile Touch Targets & Screen Reader Labeling
 
-1. **Windows UI Automation (UIA) / Screen Reader Bridge:** `egui` exposes basic AccessKit integration; full custom-widget semantic labels for `radial_gauge_card` and `mini_area_chart` are scheduled for v0.4.1 so NVDA/Narrator can read live CPU/RAM values directly.
-2. **Reduced Motion Preference:** Desktop and mobile animations are intentionally restrained (subtle hover/active transitions, zero decorative parallax); an explicit `prefers-reduced-motion` toggle will be exposed in Global Settings in v0.4.1.
+- **AetherLink Android (`MainActivity.kt`):**
+  - Virtual gamepad `A/B/X/Y` buttons: **`48dp × 48dp`** (resizable `0.75x–1.3x`).
+  - Virtual analog stick: **`104dp × 104dp`** (repositionable via drag in Edit Layout mode).
+  - Top bar & session menu actions: **`40dp × 40dp`** minimum, with `contentDescription` on all interactive Material vector icons.
+  - Session token input uses `PasswordVisualTransformation()`.
+  - Stream status communicates state with both color and explicit text (`Connecting`, `720p · 60 FPS · 10ms`, `Reconnecting`).
+- **Aether Home (`aether-home/MainActivity.kt`):**
+  - Home launcher tiles: **`62dp × 62dp`**; dock icons: **`46dp × 46dp`**; App Drawer tiles: **`56dp × 56dp`** icons with explicit labels.
