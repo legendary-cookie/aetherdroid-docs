@@ -1,0 +1,144 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "meta": {
+    "name": "Aether Product Family Design System",
+    "version": "1.0.0",
+    "products": ["AetherDroid", "AetherOS", "Aether Home", "AetherLink", "Aether Agent"],
+    "direction": "Direction C — Refined MuMuPlayer + LDPlayer Hybrid with Native Windows 11 Fluent & Material 3 Craftsmanship"
+  },
+  "color": {
+    "brand": {
+      "aetherBlue": {
+        "dark": { "$value": "#2E9BFF", "$type": "color", "$description": "Primary calibrated Aether Blue accent for dark surfaces (contrast >= 7.1:1 with #09111A)" },
+        "darkHover": { "$value": "#4DB0FF", "$type": "color" },
+        "darkPressed": { "$value": "#1C82E6", "$type": "color" },
+        "light": { "$value": "#0066CC", "$type": "color", "$description": "Primary calibrated Aether Blue accent for light surfaces (contrast 5.83:1 with #FFFFFF)" },
+        "lightHover": { "$value": "#0055AD", "$type": "color" },
+        "lightPressed": { "$value": "#00468F", "$type": "color" }
+      },
+      "accents": {
+        "indigo": { "dark": { "$value": "#7B8BFF", "$type": "color" }, "light": { "$value": "#4338CA", "$type": "color" } },
+        "emerald": { "dark": { "$value": "#34D399", "$type": "color" }, "light": { "$value": "#047857", "$type": "color" } },
+        "amber": { "dark": { "$value": "#F5B942", "$type": "color" }, "light": { "$value": "#B45309", "$type": "color" } },
+        "rose": { "dark": { "$value": "#FB7185", "$type": "color" }, "light": { "$value": "#BE123C", "$type": "color" } }
+      }
+    },
+    "dark": {
+      "canvas": { "$value": "#12151B", "$type": "color", "$description": "Main application window canvas (calm neutral graphite)" },
+      "chrome": { "$value": "#0E1116", "$type": "color", "$description": "Title bar and navigation rail base" },
+      "surface": { "$value": "#191D25", "$type": "color", "$description": "Elevated settings groups, modals, preview cards" },
+      "surfaceElevated": { "$value": "#202530", "$type": "color", "$description": "Popovers, flyouts, active pills" },
+      "surfaceHover": { "$value": "#252B37", "$type": "color", "$description": "Row and button hover tint" },
+      "surfaceActive": { "$value": "#2C3342", "$type": "color", "$description": "Pressed/selected subtle surface" },
+      "inputWell": { "$value": "#141820", "$type": "color", "$description": "Recessed input and segmented track well" },
+      "chip": { "$value": "#222733", "$type": "color", "$description": "Quiet borderless metadata pill fill" },
+      "hairline": { "$value": "#232834", "$type": "color", "$description": "Whisper 1px row & panel separator" },
+      "borderSubtle": { "$value": "#2E3545", "$type": "color", "$description": "Restrained control & modal edge" },
+      "borderStrong": { "$value": "#455068", "$type": "color", "$description": "Hover/focus control edge" },
+      "textPrimary": { "$value": "#F2F5F9", "$type": "color", "$description": "Primary text (15.1:1 on surface)" },
+      "textSecondary": { "$value": "#B8C2D1", "$type": "color", "$description": "Secondary body & subtitles (8.7:1 on surface)" },
+      "textMuted": { "$value": "#8792A4", "$type": "color", "$description": "Metadata & placeholders (5.1:1 on surface)" },
+      "textDisabled": { "$value": "#586274", "$type": "color" },
+      "accentFg": { "$value": "#081018", "$type": "color" },
+      "online": { "$value": "#34D399", "$type": "color" },
+      "warning": { "$value": "#F5B942", "$type": "color" },
+      "danger": { "$value": "#DC3545", "$type": "color" }
+    },
+    "light": {
+      "canvas": { "$value": "#F4F6F9", "$type": "color" },
+      "chrome": { "$value": "#ECEFF4", "$type": "color" },
+      "surface": { "$value": "#FFFFFF", "$type": "color" },
+      "surfaceElevated": { "$value": "#FFFFFF", "$type": "color" },
+      "surfaceHover": { "$value": "#EEF2F7", "$type": "color" },
+      "surfaceActive": { "$value": "#E3E9F2", "$type": "color" },
+      "inputWell": { "$value": "#F8FAFC", "$type": "color" },
+      "chip": { "$value": "#E9EEF5", "$type": "color" },
+      "hairline": { "$value": "#E4E9F0", "$type": "color" },
+      "borderSubtle": { "$value": "#D0D8E4", "$type": "color" },
+      "borderStrong": { "$value": "#9AA6BA", "$type": "color" },
+      "textPrimary": { "$value": "#141923", "$type": "color", "$description": "Primary text (17.2:1 on white)" },
+      "textSecondary": { "$value": "#434E61", "$type": "color", "$description": "Secondary text (8.3:1 on white)" },
+      "textMuted": { "$value": "#5D697E", "$type": "color", "$description": "Metadata text (5.4:1 on white)" },
+      "textDisabled": { "$value": "#9AA4B5", "$type": "color" },
+      "accentFg": { "$value": "#FFFFFF", "$type": "color" },
+      "online": { "$value": "#047857", "$type": "color" },
+      "warning": { "$value": "#B45309", "$type": "color" },
+      "danger": { "$value": "#B91C1C", "$type": "color" }
+    },
+    "highContrast": {
+      "canvas": { "$value": "#000000", "$type": "color" },
+      "chrome": { "$value": "#050608", "$type": "color" },
+      "surface": { "$value": "#0F1218", "$type": "color" },
+      "surfaceElevated": { "$value": "#161B24", "$type": "color" },
+      "hairline": { "$value": "#8896AE", "$type": "color" },
+      "borderSubtle": { "$value": "#C4D0E3", "$type": "color" },
+      "borderStrong": { "$value": "#FFFFFF", "$type": "color" },
+      "textPrimary": { "$value": "#FFFFFF", "$type": "color" },
+      "textSecondary": { "$value": "#E5ECF6", "$type": "color" },
+      "textMuted": { "$value": "#CCD7E8", "$type": "color" },
+      "accent": { "$value": "#66C7FF", "$type": "color" },
+      "accentFg": { "$value": "#000000", "$type": "color" },
+      "online": { "$value": "#4ADE80", "$type": "color" },
+      "warning": { "$value": "#FDE047", "$type": "color" },
+      "danger": { "$value": "#F87171", "$type": "color" }
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "desktopUi": { "$value": "Segoe UI Variable, Segoe UI, system-ui, sans-serif", "$type": "fontFamily" },
+      "desktopSemibold": { "$value": "Segoe UI Semibold, Segoe UI Variable Semibold, sans-serif", "$type": "fontFamily" },
+      "androidUi": { "$value": "Roboto, One UI Sans, sans-serif", "$type": "fontFamily" },
+      "mono": { "$value": "Cascadia Mono, Consolas, ui-monospace, monospace", "$type": "fontFamily" }
+    },
+    "scale": {
+      "titleLg": { "size": "18px", "weight": 600, "lineHeight": "24px" },
+      "titleMd": { "size": "15.5px", "weight": 600, "lineHeight": "21px" },
+      "titleSm": { "size": "13.5px", "weight": 600, "lineHeight": "18px" },
+      "body": { "size": "13px", "weight": 400, "lineHeight": "18px" },
+      "caption": { "size": "11.5px", "weight": 400, "lineHeight": "16px" },
+      "micro": { "size": "10.5px", "weight": 500, "lineHeight": "14px" }
+    }
+  },
+  "spacing": {
+    "unit": { "$value": "4px", "$type": "dimension" },
+    "xs": { "$value": "4px", "$type": "dimension" },
+    "sm": { "$value": "8px", "$type": "dimension" },
+    "md": { "$value": "12px", "$type": "dimension" },
+    "lg": { "$value": "16px", "$type": "dimension" },
+    "xl": { "$value": "20px", "$type": "dimension" },
+    "xxl": { "$value": "24px", "$type": "dimension" }
+  },
+  "radius": {
+    "xs": { "$value": "4px", "$type": "dimension", "$description": "Checkboxes, micro badges" },
+    "sm": { "$value": "6px", "$type": "dimension", "$description": "Buttons, inputs, menu items, segmented pills" },
+    "md": { "$value": "8px", "$type": "dimension", "$description": "Grouped containers, thumbnails, cards, flyouts" },
+    "lg": { "$value": "10px", "$type": "dimension", "$description": "Modals, dialogs, floating dock" },
+    "pill": { "$value": "999px", "$type": "dimension", "$description": "Toggle switches, circular play buttons, status dots" }
+  },
+  "layout": {
+    "desktop": {
+      "titlebarHeight": "40px",
+      "navRailWidth": "64px",
+      "actionBarHeight": "44px",
+      "deviceRowCompactHeight": "66px",
+      "deviceRowComfortableHeight": "76px",
+      "footerHeight": "32px",
+      "emulatorTitlebarHeight": "34px",
+      "emulatorToolbarWidth": "40px",
+      "controlHeight": "30px"
+    },
+    "mobile": {
+      "minTouchTarget": "48dp",
+      "bottomBarHeight": "64dp",
+      "gamepadStickDiameter": "112dp",
+      "gamepadAbxyDiameter": "50dp"
+    }
+  },
+  "motion": {
+    "fastMs": 100,
+    "standardMs": 160,
+    "overlayFadeMs": 220,
+    "reducedMotionMs": 0,
+    "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+  }
+}

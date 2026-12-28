@@ -1,10 +1,11 @@
 # AetherDroid v0.9.2 — Data Integrity & Compatibility Regression Remediation Report
 
-**Tested Candidate:** `release/v0.9.2-rc` (combined 20-crate integrated workspace)  
-**Verified Release Binaries:**
-- `aetherdroidd.exe`: SHA-256 prefix `ee7afc2f8c7856bc`
-- `AetherDroid-Setup.exe`: SHA-256 prefix `1f4f2397d28ae1df`
-- `aether-lab.exe`: SHA-256 prefix `f4ccef33ebbadabb`
+**Tested Candidate:** `release/v1.0-integration` (unified 20-crate integrated workspace combining Agents 1 + 2 + 3)  
+**Verified Release Binaries (`local_user_path_leak=False` across all 4 host binaries):**
+- `aetherdroidd.exe`: SHA-256 prefix `674c1bc21fd5a1b9`
+- `AetherDroid-Setup.exe`: SHA-256 prefix `d092272a894bbe0d`
+- `aether-lab.exe`: SHA-256 prefix `2e4d2608170ac236`
+- `AetherDroid.exe`: SHA-256 prefix `351b5cc443d5dfd2`
 **Automated Reproducers & Gates (Zero-VM, Safe During Host Gaming):**
 - `scripts/verify_v092_zero_vm_regressions.py` -> `benchmarks/v092_zero_vm_regression_results.json` (`19/19` check groups PASS, `vm_launched: false`, `overall_pass: true`, `failed_checks: []`)
 - `scripts/run_agent4_zero_vm_suite.py` -> `benchmarks/v092_agent4_zero_vm_suite_results.json` (`29/29` protocol/security fuzz vectors 0 crashes / 0 HTTP 500s + `17/17` Agent 4 security live probe + `13/13` Agent 4 installer suite including `--purge-data`)
@@ -28,7 +29,7 @@
 | :--- | :--- | :--- | :--- |
 | **`DEF-RT-003`** | **Agent 4 P1:** Host `aether-vm-x86_64.exe` process crash/hang on native/3D Android apps (`MuPDF-Native`, `Luanti-Minetest-3D`, `Kodi-Media`, `LibreOffice-Viewer`, etc. — 11/109 native/multi-ABI apps on v0.9.0). | Reconciled in `main @ 5128ad7` (v0.9.1): cleared `ro.berberis.flags`, applied `-GuestAngle` + Vulkan implicit-layer shielding + `#if defined(__linux__)` AMD memory guard in `libgfxstream_backend.dll`, rebuilt Linux `6.12.38-android16-aetheros+` kernel from source, and added `RunningAetherInstance` Vulkan/DXGI device-loss detection in v0.9.2. Historical v0.9.1 run (`benchmarks/v09x_compat_results.json`) recorded **85/87 passed, 2 application crashes, 0 VM faults**, with all 4 selected `DEF-RT-003` APKs passing in that run. **Reproducible harness authored & zero-VM contract-tested:** `scripts/verify_def_rt_003_004_compat.py` (full 64-char APK SHA-256 digests verified + deterministic `validate_only: true` daemon API contracts verified zero-VM with machine-readable `block_reason: "active_host_gaming"`; live VM execution deferred while host gaming active). | **HARNESS CONTRACTS & FULL 64-CHAR PINNED APKS VERIFIED ZERO-VM (`benchmarks/v092_def_rt_003_004_regression.json`, `daemon_contract_self_test.passed: true`, `all_apks_sha256_verified: true`); LIVE VM EXECUTION ON COMBINED v0.9.2-rc PENDING NON-GAMING WINDOW** |
 | **`DEF-RT-004`** | **Agent 4 P1:** Host `aether-vm-x86_64.exe` process crash/hang on pure `noarch` (zero native code) DEX/WebView apps (`2048-OpenSource`, `2048-PrivacyFriendly`, `AndorsTrail`, `SigGen`, etc. — 7/24 `noarch` apps on v0.9.0, proving fault was outside Digitalis ARM64 translation). | Reconciled via the same v0.9.1/v0.9.2 host `gfxstream`/Vulkan fixes (`-GuestAngle`, `VK_LOADER_LAYERS_DISABLE=~implicit~`, AMD memory guard, software Lavapipe ICD pinning for QA); both `2048-OpenSource` and `AndorsTrail-RPG` passed in historical `benchmarks/v09x_compat_results.json` (85/87 overall, 0 VM faults). **Reproducible harness authored & zero-VM contract-tested:** `scripts/verify_def_rt_003_004_compat.py` (tests `2048-OpenSource.apk` & `AndorsTrail-RPG.apk` asserting policy adoption, install, launch, tap, guest `pidof`, `metrics.state == "running"`, and uninstall). | **HARNESS CONTRACTS & FULL 64-CHAR PINNED APKS VERIFIED ZERO-VM (`benchmarks/v092_def_rt_003_004_regression.json`, `daemon_contract_self_test.passed: true`, `all_apks_sha256_verified: true`); LIVE VM EXECUTION ON COMBINED v0.9.2-rc PENDING NON-GAMING WINDOW** |
-| **SHM v2 `P1-14`** | **Parallel Workstream P1:** Shared-memory framebuffer consistency race under resolution flips and concurrent readers. | Reconciled in `crates/aetherdroid-core/src/shm_fb.rs` (`pub_global_seq`, `ReaderPin`, strict producer PID binding) + `AetherShmReader::open_for_pid` enforced in `daemon/src/main.rs::screen_jpg` and `stream.rs`. Verified by concurrent producer/consumer unit regression tests (`p1_14_high_contention_resolution_flip_and_final_frame_consistency`, `concurrent_writer_and_two_readers_never_observe_torn_frames`). | **CLOSED & REGRESSION-TESTED (`cargo test --workspace`: 155/155 PASS)** |
+| **SHM v2 `P1-14`** | **Parallel Workstream P1:** Shared-memory framebuffer consistency race under resolution flips and concurrent readers. | Reconciled in `crates/aetherdroid-core/src/shm_fb.rs` (`pub_global_seq`, `ReaderPin`, strict producer PID binding) + `AetherShmReader::open_for_pid` enforced in `daemon/src/main.rs::screen_jpg` and `stream.rs`. Verified by concurrent producer/consumer unit regression tests (`p1_14_high_contention_resolution_flip_and_final_frame_consistency`, `concurrent_writer_and_two_readers_never_observe_torn_frames`). | **CLOSED & REGRESSION-TESTED (`cargo test --workspace`: 159/159 PASS)** |
 
 ---
 

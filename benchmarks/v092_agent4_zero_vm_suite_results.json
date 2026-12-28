@@ -1,10 +1,10 @@
 {
-  "timestamp_utc": "2026-12-28T13:43:42.755308+00:00",
+  "timestamp_utc": "2026-12-28T14:56:28.789288+00:00",
   "suite": "agent4_zero_vm_combined_candidate_regression",
   "vm_launched": false,
   "binaries": {
-    "aetherdroidd.exe": "ee7afc2f8c7856bc",
-    "AetherDroid-Setup.exe": "1f4f2397d28ae1df"
+    "aetherdroidd.exe": "674c1bc21fd5a1b9",
+    "AetherDroid-Setup.exe": "d092272a894bbe0d"
   },
   "overall_pass": true,
   "protocol_and_security_fuzzer": {
@@ -83,13 +83,13 @@
         "vector": "zero_dim_instance",
         "http": 201,
         "daemon_alive": true,
-        "snippet": "{\"id\":\"b119e58b-8cf6-4c76-9a89-a3f374a2504c\",\"name\":\"z\",\"group\":null,\"tags\":[],\"backend\":\"auto\",\"ima"
+        "snippet": "{\"id\":\"d4601493-a992-4e31-9c73-40488c7a7e01\",\"name\":\"z\",\"group\":null,\"tags\":[],\"backend\":\"auto\",\"ima"
       },
       {
         "vector": "huge_ram_overflow",
         "http": 201,
         "daemon_alive": true,
-        "snippet": "{\"id\":\"75c90583-feb2-4d14-8e44-0b186226aae1\",\"name\":\"big\",\"group\":null,\"tags\":[],\"backend\":\"auto\",\"i"
+        "snippet": "{\"id\":\"c74de4ca-b71a-4a57-8c08-2755e4603bb2\",\"name\":\"big\",\"group\":null,\"tags\":[],\"backend\":\"auto\",\"i"
       },
       {
         "vector": "snapshot_name_traversal",
@@ -147,15 +147,15 @@
       },
       {
         "vector": "link_complete_empty_json",
-        "http": 422,
+        "http": 403,
         "daemon_alive": true,
-        "snippet": "Failed to deserialize the JSON body into the target type: missing field `code` at line 1 column 2"
+        "snippet": "{\"error\":\"AetherLink remote access is disabled by owner configuration\"}"
       },
       {
         "vector": "link_complete_huge_code",
-        "http": 422,
+        "http": 413,
         "daemon_alive": true,
-        "snippet": "Failed to deserialize the JSON body into the target type: missing field `platform` at line 1 column "
+        "snippet": "Failed to buffer the request body: length limit exceeded"
       },
       {
         "vector": "key_negative_code",

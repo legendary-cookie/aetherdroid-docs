@@ -1,9 +1,9 @@
 {
-  "timestamp_utc": "2026-12-28T13:43:44.488812+00:00",
+  "timestamp_utc": "2026-12-28T14:56:30.413588+00:00",
   "policy_requested": "safe_software_qa",
   "binaries": {
-    "aether-lab.exe": "f4ccef33ebbadabb",
-    "aetherdroidd.exe": "ee7afc2f8c7856bc"
+    "aether-lab.exe": "2e4d2608170ac236",
+    "aetherdroidd.exe": "674c1bc21fd5a1b9"
   },
   "lab_gate": {
     "emergency_stop_active": false,

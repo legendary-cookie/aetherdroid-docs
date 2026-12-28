@@ -1,0 +1,136 @@
+{
+  "timestamp_utc": "2026-12-28T14:56:31.878169+00:00",
+  "mode": "verify_contracts_zero_vm",
+  "binaries": {
+    "aetherdroidd.exe": "674c1bc21fd5a1b9",
+    "aether-lab.exe": "2e4d2608170ac236"
+  },
+  "level4_grader_self_test": {
+    "passed": true,
+    "cases": {
+      "zero_frame_rejected": {
+        "expected": "FAIL_ZERO_OR_STATIC_FRAME",
+        "got": "FAIL_ZERO_OR_STATIC_FRAME",
+        "pass": true
+      },
+      "one_frame_static_rejected": {
+        "expected": "FAIL_ZERO_OR_STATIC_FRAME",
+        "got": "FAIL_ZERO_OR_STATIC_FRAME",
+        "pass": true
+      },
+      "arm32_transparently_disclosed": {
+        "expected": "unsupported_arm32_expected",
+        "got": "unsupported_arm32_expected",
+        "pass": true
+      },
+      "unverified_sha256_rejected": {
+        "expected": "FAIL_PROVENANCE",
+        "got": "FAIL_PROVENANCE",
+        "pass": true
+      },
+      "native_sigsegv_rejected": {
+        "expected": "FAIL_APP_CRASH_OR_ANR",
+        "got": "FAIL_APP_CRASH_OR_ANR",
+        "pass": true
+      },
+      "zero_frame_with_pixel_diff_still_rejected": {
+        "expected": "FAIL_ZERO_OR_STATIC_FRAME",
+        "got": "FAIL_ZERO_OR_STATIC_FRAME",
+        "pass": true
+      },
+      "one_frame_with_pixel_diff_still_rejected": {
+        "expected": "FAIL_ZERO_OR_STATIC_FRAME",
+        "got": "FAIL_ZERO_OR_STATIC_FRAME",
+        "pass": true
+      },
+      "valid_rendered_interactive_pass": {
+        "expected": "PASS_LEVEL4",
+        "got": "PASS_LEVEL4",
+        "pass": true
+      }
+    }
+  },
+  "lab_preflight_predicate_self_test": {
+    "passed": true,
+    "cases": {
+      "empty_payload_rejected": true,
+      "vm_launched_true_rejected": true,
+      "missing_vm_leases_rejected": true,
+      "valid_locked_preflight_accepted": true
+    }
+  },
+  "apk_provenance": [
+    {
+      "apk": "MuPDF-Native.apk",
+      "package": "com.artifex.mupdf.viewer.app",
+      "abi_class": "native_multi_abi",
+      "present": true,
+      "sha256_verified": true
+    },
+    {
+      "apk": "Luanti-Minetest-3D.apk",
+      "package": "net.minetest.minetest",
+      "abi_class": "native_3d_arm64_x86_64",
+      "present": true,
+      "sha256_verified": true
+    },
+    {
+      "apk": "Kodi-Media.apk",
+      "package": "org.xbmc.kodi",
+      "abi_class": "native_media_arm64",
+      "present": true,
+      "sha256_verified": true
+    },
+    {
+      "apk": "LibreOffice-Viewer.apk",
+      "package": "org.documentfoundation.libreoffice",
+      "abi_class": "native_productivity",
+      "present": true,
+      "sha256_verified": true
+    },
+    {
+      "apk": "2048-OpenSource.apk",
+      "package": "com.uberspot.a2048",
+      "abi_class": "noarch_dex",
+      "present": true,
+      "sha256_verified": true
+    },
+    {
+      "apk": "AndorsTrail-RPG.apk",
+      "package": "com.gpl.rpg.AndorsTrail",
+      "abi_class": "noarch_dex",
+      "present": true,
+      "sha256_verified": true
+    }
+  ],
+  "all_apks_sha256_verified": true,
+  "unified_v10_daemon_contracts": {
+    "health_tls_audio_ok": true,
+    "pinned_tls_handshake_verified": true,
+    "tls_fingerprint_match": true,
+    "profiles_ok": true,
+    "profile_ids": [
+      "gaming",
+      "balanced",
+      "eco",
+      "afk"
+    ],
+    "host_commit_telemetry_ok": true,
+    "profiler_commit_telemetry_ok": true,
+    "desktop_audio_unauth_http": 401,
+    "desktop_audio_disabled_http": 403,
+    "desktop_audio_paired_denied_http": 403,
+    "instance_audio_unauth_http": 401,
+    "stopped_instance_audio_http": 404,
+    "instance_audio_paired_denied_http": 403,
+    "audio_routes_ok": true,
+    "lab_validate_only_http": 423,
+    "lab_validate_only_body_validated_only": true,
+    "lab_validate_only_body_vm_launched": false,
+    "lab_validate_only_ok": true,
+    "vm_launched": false,
+    "passed": true
+  },
+  "vm_launched": false,
+  "overall_pass": true
+}
