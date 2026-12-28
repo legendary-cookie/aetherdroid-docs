@@ -57,3 +57,18 @@ Per Section 20 Completion Policy, the following remain **pending explicit user v
 - [ ] User approves Emulator Player Window (34px titlebar, customizable auto-hide toolbar, keymapping overlay, zero duplicate nav).
 - [ ] User approves Aether Home wallpapers (`Horizon`, `Glacier`, `Obsidian`, `Dusk`) and unified adaptive icon layout.
 - [ ] User approves AetherLink Mobile Home, Multi-Instance Grid, and Safe-Area Landscape Gaming + Controller Editor.
+
+
+---
+
+## Host Stability, Aether Lab Coordinator & Release Policy Alignment (2026-12-28 Critical Directive)
+
+Following the December 28, 2026 workstation freeze incidents, Agent 3's design branch enforces the following mandatory safety and release rules:
+
+1. **Aether Lab Coordinator Fail-Closed Adoption:** `crates/aetherdroid-gui/src/lab_safety.rs` integrates read-only coordinator discovery, SHA-256 stale-binary blocking (`AetherDroid.exe` and `aetherdroidd.exe`), Emergency Stop blocking, GPU concurrency caps, and snapshot gating during active gaming or driver faults. See `AETHER_LAB_COORDINATOR_UI_CONTRACT.md`.
+2. **4-Mode Runtime Graphics Policy:** Exposes `Safe software QA`, `Single-instance hardware testing`, `Approved multi-instance hardware testing`, and `Normal consumer gaming` cleanly without sacrificing consumer hardware acceleration or assuming a CLI flag guarantees hardware-Vulkan avoidance.
+3. **Shared Incident Report Contribution:** Exact Windows Event Log timestamps, RX 9070 XT driver inventory, and Agent 3 workspace checksums (confirming zero VM/Vulkan/snapshot launches from `aetherdroid-design-lab`) are documented in `HOST_STABILITY_INCIDENT_CONTRIBUTION_AGENT3.md`.
+4. **Release Blockers Honored:**
+   - **Agent 4's independent `FAIL` verdict** remains a hard production release blocker until reconciled against the exact integrated candidate.
+   - **No public binary redistribution** while licensing blockers remain unresolved.
+   - **No agent may independently declare the overall project complete**; all Agent 3 PRs remain Draft PRs awaiting user visual approval and coordinated multi-agent integration.
