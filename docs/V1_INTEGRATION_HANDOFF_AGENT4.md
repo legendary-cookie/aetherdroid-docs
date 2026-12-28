@@ -10,10 +10,10 @@
 
 | Repository | Unified Branch | Integrated Contributions | Status |
 | :--- | :--- | :--- | :--- |
-| **`legendary-cookie/aetherdroid`** | `release/v1.0-integration` | Agent 1 `release/v0.9.2-rc @ 6c240f6` (source-built engine, Lab Coordinator v2, GPU device-loss recovery, security/data-integrity hardening) + Agent 2 PR #4 `d4dc348` (WASAPI remote audio `audio.rs`, built-in pinned TLS `tls.rs`, split 6000-rpm input rate limits & `/release-inputs` exemption, GUI `--port`/`--data-dir`) + Agent 3 PR #2 `2700aa6` (Fluent v1.0 desktop UI, `aether-home` v1.0) + v1.0 Private Commit telemetry, Gaming/Balanced/Eco/AFK profiles, Level-4 strict compat harness, Licensing ADR | **Built, Tested & Ready for Agent 4** |
-| **`legendary-cookie/aetherlink-android`** | `release/v1.0-integration` (`2b2f6849aa032d7fa478a252873a05b2d11ca457`) | Agent 1 `release/v0.9.2-rc @ 76e68d1` (`H264StreamPlayer.kt` NAL overflow + `zeroCount` + type-5 IDR hardening) + Agent 2 PR #4 `9998f42` (`AudioStreamPlayer.kt` two-thread A/V drift sync, `AudioJitterBuffer.kt`, `BoundedInputQueue.kt` non-dropping `ESSENTIAL_RELEASE`, `PinnedTls.kt`) + Agent 3 PR #2 `760fced` (`AetherLinkVisualTest.kt`, `ViewOnly` gates, 150% font scale, adaptive icons) | **Gradle Unit + Robolectric + APK PASS** |
+| **`legendary-cookie/aetherdroid`** | `release/v1.0-integration` | Agent 1 `release/v0.9.2-rc @ 6c240f6` + Agent 2 `feat/v092-rc-consumer-integration @ e7fe569` (WASAPI audio, built-in pinned TLS, per-device `DeviceNonceCache`, desktop audio RBAC, runtime-gen audio binding, TLS pairing UI, Android 11/12L plan) + Agent 3 `feat/v092-rc-visual-integration @ 994c943` (live visual-macros/keymaps/agent GUI, sealed offline `--qa-fixture` client, `aether-home` v1.0) + v1.0 `K32GetPerformanceInfo` Private Commit telemetry, Gaming/Balanced/Eco/AFK profiles, Level-4 strict compat harness, Licensing ADR, `PairingAttemptPermit` & `ReparseSafeDir` hardening | **Built, Tested & Ready for Agent 4** |
+| **`legendary-cookie/aetherlink-android`** | `release/v1.0-integration` (`58a1e4a2b27dcfe2e7d6d7688fdb233c924d3707`) | Agent 1 `release/v0.9.2-rc @ 76e68d1` (`H264StreamPlayer.kt` NAL overflow + `zeroCount` + type-5 IDR hardening) + Agent 2 `feat/v092-rc-consumer-integration @ b6095ee` (strict URI/no-redirect `PinnedTls.openAuthenticatedConnection`, stream nonces, strict boolean `releaseInputs` ack, two-thread `AudioStreamPlayer`, `AudioJitterBuffer`) + Agent 3 `feat/v092-rc-visual-integration @ fe148cf` (`AetherLinkVisualTest.kt`, `ViewOnly` gates, 150% font scale) + v1.0 hard-bounded coalescing `BoundedInputQueue` with release retry & per-frame `VideoClockSnapshot` monotonic A/V sync | **Gradle Unit + Robolectric + APK PASS** |
 | **`legendary-cookie/aether-os`** | `main` (`663e3652a33260aa536d3eb20c5b8a9a2bb0a6cf`) | Linux `6.12.38-android16-aetheros+` kernel provenance, 96 GKI + 44 Goldfish closed-set router, containment-hardened `export-kernel-corresponding-source.sh`, verified 239 MB GPLv2 §3 bundle (`11/11` `sha256sum -c` PASS) | **Verified & Pushed** |
-| **`legendary-cookie/aetherdroid-docs`** | `main` | Mirrors all v0.9.2 & v1.0 engineering docs, Agent 3 `design/` system/tokens/wallpapers/screenshots (`0559358`), and all v0.9.2 + v1.0 benchmark JSONs | **Mirrored & Pushed** |
+| **`legendary-cookie/aetherdroid-docs`** | `main` | Mirrors all v0.9.2 & v1.0 engineering docs, Agent 3 `design/` system/tokens/wallpapers/screenshots (`123db36`), and all v0.9.2 + v1.0 benchmark JSONs | **Mirrored & Pushed** |
 
 ### Exact Deduplication Summary (Zero Duplicate Frameworks Retained)
 - **Safety coordinator:** Canonical `crates/aetherdroid-lab` ONLY (`backend/src/lab_safety.rs` and duplicate `gui/src/lab_safety.rs` remain retired).
@@ -29,10 +29,10 @@ Built with `CARGO_ENCODED_RUSTFLAGS` (`-C control-flow-guard=yes` + `--remap-pat
 
 | Binary | SHA-256 Prefix (16) | Full SHA-256 | CFG / ASLR / DEP | Local User Path Leak |
 | :--- | :--- | :--- | :---: | :---: |
-| `target\release\aetherdroidd.exe` | `674c1bc21fd5a1b9` | `674c1bc21fd5a1b9b3ab1842629c81c439f4e2b5c02caa7c54cdf93f390d8db7` | **True / True / True** | **False** |
+| `target\release\aetherdroidd.exe` | `15c48bc895d4d5ec` | `15c48bc895d4d5ec74fea4145d3e9d2d54f2350fd55828181329c279b2b594b8` | **True / True / True** | **False** |
 | `target\release\aether-lab.exe` | `2e4d2608170ac236` | `2e4d2608170ac23604504e79c66f276fc284bcd369984f36facfd41cec1016e6` | **True / True / True** | **False** |
 | `target\release\AetherDroid-Setup.exe` | `d092272a894bbe0d` | `d092272a894bbe0d5a196b0f0c9937d51c69893db033abee8b31da142f6fcefc` | **True / True / True** | **False** |
-| `target\release\AetherDroid.exe` | `351b5cc443d5dfd2` | `351b5cc443d5dfd2db0a69ada976ef395b1edd86c3cc262e009a5d04c85b020b` | **True / True / True** | **False** |
+| `target\release\AetherDroid.exe` | `fa92cd9890b3e19b` | `fa92cd9890b3e19babf8059467cb587018ccef8e0a0056f8486d1b4c0a454253` | **True / True / True** | **False** |
 
 ---
 
@@ -41,15 +41,15 @@ Built with `CARGO_ENCODED_RUSTFLAGS` (`-C control-flow-guard=yes` + `--remap-pat
 | Verification Gate | Command / Artifact | Result |
 | :--- | :--- | :---: |
 | **Rust Format & Lint** | `cargo fmt --all -- --check && cargo clippy --workspace --all-targets -- -D warnings` | **PASS (0 warnings)** |
-| **Rust 20-Crate Test Suite** | `cargo test --workspace` | **159/159 PASS (0 failed)** |
-| **AetherLink Android (Unified)** | `gradle :app:testDebugUnitTest :app:assembleDebug --no-daemon` (`aetherlink-android @ 2b2f684`) | **BUILD SUCCESSFUL** |
+| **Rust 20-Crate Test Suite** | `cargo test --workspace` | **165/165 PASS (0 failed)** |
+| **AetherLink Android (Unified)** | `gradle :app:testDebugUnitTest :app:assembleDebug --no-daemon` (`aetherlink-android @ 58a1e4a`) | **BUILD SUCCESSFUL** |
 | **AetherHome Android v1.0** | `gradle :app:testDebugUnitTest :app:assembleDebug --no-daemon` (`aether-home`) | **BUILD SUCCESSFUL** |
 | **Python Agent SDK** | `PYTHONPATH=sdk/python uv run python -m unittest discover -s sdk/python/tests -v` | **3/3 OK** |
 | **PowerShell AST Check** | All `packaging/*.ps1`, `scripts/*.psm1`, `scripts/*.ps1` | **`PS_AST_ERRORS=0`** |
 | **v0.9.2 Zero-VM Regressions** | `benchmarks/v092_zero_vm_regression_results.json` | **19/19 PASS (`vm_launched: false`)** |
 | **Agent 4 Zero-VM Suite** | `benchmarks/v092_agent4_zero_vm_suite_results.json` | **29/29 fuzz + 17/17 security + 13/13 installer PASS** |
 | **DEF-RT-003/004 Contract Harness** | `benchmarks/v092_def_rt_003_004_regression.json` | **6/6 APK SHA-256 + `daemon_contract_self_test.passed: true`** |
-| **v1.0 Strict Compat & Unified Contracts** | `benchmarks/v10_strict_compat_and_contracts.json` | **PASS (Level-4 grader 6/6, pinned TLS handshake, Gaming/Balanced/Eco/AFK profiles, Win32 Private Commit + System Commit Charge, audio RBAC)** |
+| **v1.0 Strict Compat & Unified Contracts** | `benchmarks/v10_strict_compat_and_contracts.json` | **PASS (Level-4 grader 8/8, Lab preflight predicate 4/4, 6/6 APK SHA-256, pinned TLS handshake, Gaming/Balanced/Eco/AFK profiles, Win32 `K32GetPerformanceInfo` commit truth, paired-device audio RBAC 401/403)** |
 | **Dependency & Secret Scans** | `osv-scanner --lockfile=Cargo.lock` & `gitleaks git` | **0 Critical/High/Med/Low CVEs; 0 secret leaks** |
 | **Kernel GPLv2 §3 Source Bundle** | `export-kernel-corresponding-source.sh` (`aether-os @ 663e365`) | **239 MB bundle, `11/11` `sha256sum -c` OK** |
 

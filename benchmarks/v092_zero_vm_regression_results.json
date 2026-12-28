@@ -1,8 +1,8 @@
 {
-  "timestamp_utc": "2026-12-28T14:56:17.984748+00:00",
+  "timestamp_utc": "2026-12-28T15:11:25.552567+00:00",
   "vm_launched": false,
   "binaries": {
-    "aetherdroidd.exe": "674c1bc21fd5a1b9",
+    "aetherdroidd.exe": "15c48bc895d4d5ec",
     "AetherDroid-Setup.exe": "d092272a894bbe0d"
   },
   "static_checks": {
@@ -142,7 +142,7 @@
       "other_instance_deleted_http": 204,
       "original_preserved_after_corrupt": true,
       "valid_restore_http": 200,
-      "valid_restore_body": "{\"ok\":true,\"path\":\"\\\\\\\\?\\\\<USER_HOME>\\\\AppData\\\\Local\\\\Temp\\\\aether-v092-daemon-ql4ciau2\\\\backups\\\\instance_beaa5",
+      "valid_restore_body": "{\"ok\":true,\"path\":\"\\\\\\\\?\\\\<USER_HOME>\\\\AppData\\\\Local\\\\Temp\\\\aether-v092-daemon-17iu3w3g\\\\backups\\\\instance_a7476",
       "valid_restore_byte_exact": true,
       "pass": true
     },
@@ -159,13 +159,13 @@
       "truncated_startup_failed_closed": true,
       "truncated_original_preserved": true,
       "quarantine_files_after_trunc": [
-        "instances.json.corrupt.20261228-145621-c48c7a1f"
+        "instances.json.corrupt.20261228-151128-ddd16088"
       ],
       "garbage_startup_failed_closed": true,
       "garbage_original_preserved": true,
       "quarantine_files_after_garb": [
-        "instances.json.corrupt.20261228-145621-c48c7a1f",
-        "instances.json.corrupt.20261228-145622-b576ee4f"
+        "instances.json.corrupt.20261228-151128-ddd16088",
+        "instances.json.corrupt.20261228-151130-6fff6034"
       ],
       "pass": true
     }
