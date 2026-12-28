@@ -3,6 +3,7 @@
 **Owner:** Agent 3 (Product Design & Native UI/UX Engineering)
 **Date:** 2026-12-28
 **Policy:** Structural, ergonomic, and visual polish comparison only — **zero proprietary logos, artwork, icons, or source code copied**.
+**Visual Board:** See side-by-side comparison board at `comparisons/competitor_visual_comparison_board.png` (real unified-RC native Rust & Compose captures alongside audited MuMuPlayer 12, LDPlayer 9 / LDMultiplayer, and OSLink / Moonlight UX criteria).
 
 ---
 

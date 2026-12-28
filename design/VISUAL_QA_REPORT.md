@@ -143,11 +143,22 @@ Following Agent 4's independent audit (`DEFECT_REGISTER.md` / `VISUAL_QA_REPORT.
 | `screenshots/v10_aetherlink_home_font150.png` | 150% Font Scale Crowding Fix | **PASS** — 18dp circular green running dot (`semantics { contentDescription = "Running" }`) leaves >95% of thumbnail clear |
 | `screenshots/v10_aether_home_horizon_landscape.png` | Aether Home Fallback Icons | **PASS** — Category-matched adaptive squircle icons replace identical robot placeholders while prioritizing real `PackageManager` icons |
 
-- **Final Verified Release Binary:** `AetherDroid.exe` (`7.61 MB`, SHA-256 `888EA97F4657E50085421236AB216F8B9E9C3913CCEBABC52D743EEBA076F73A`).
-- **Live Zero-VM Daemon E2E Smoke Test (`127.0.0.1:49891`, 0 VMs):** Verified live `/api/v1/images` (`13` entries), `/api/v1/instances` creation with `swift_shader` (caught & fixed a real `swiftshader` → `swift_shader` / `opengles` → `open_gl_es` GUI wire-serialization bug!), `DEF-UI-003` `/api/v1/audit` wrapped `entries`, `DEF-UI-007` `/api/v1/instances/batch/stop` HTTP 200, `DEF-UI-008` `/install-apk` `{"path": ...}` non-422 deserialization, `DEF-UI-010` scoped controller pairing & HTTP 200 RBAC filtering, and `/api/v1/macros` CRUD.
+- **Final Verified Release Binary (`release/v0.9.2-rc` + `feat/v092-rc-visual-integration`):** `AetherDroid.exe` (`SHA-256`: `0D491697C3506926B7F5601D8CD66D3D3542DB56B7B0ADFB084561CE1A4D43EB`).
+- **Unified-RC Live Zero-VM Daemon Captures (`v10_rc_live_*.png`, NO `--qa-fixture`, 0 VMs):**
+  - `screenshots/v10_rc_live_devices.png` — Main Device Manager live against `release/v0.9.2-rc` daemon + live `aetherdroid-lab` v2 active-game safety banner (`RobloxPlayerBeta.exe` detected).
+  - `screenshots/v10_rc_live_images.png` — Live 13-entry Android Image Manager (`AetherOS 16` vs `SDK Compat`, honest non-GMS badges).
+  - `screenshots/v10_rc_live_remote.png` — Live AetherLink Remote tab with per-device `Allow` scope checkboxes and live paired device (`S22-Ultra-RC`).
+  - `screenshots/v10_rc_live_multi.png` — Live Multi-Instance Manager & Synchronizer (`Master` / `Sync` / `Pause` / `Release all`).
+  - `screenshots/v10_rc_live_keymap.png` — Live Keymapping tab loaded from `/api/v1/keymaps/templates` (all 5 genre templates with exact `controls` counts: `8/8/4/4/5`) and `/api/v1/keymaps` (`Saved profiles (2)`).
+  - `screenshots/v10_rc_live_macros.png` — Live Visual Macro editor (clean empty consumer startup, lossless typed `MacroAction` + `gap_ms`, saved daemon macros with direct Run/Stop/Load).
+  - `screenshots/v10_rc_live_agent.png` — Live Opt-In Aether Agent tab wired to `/api/v1/agent/config` (default `Disabled`, token status `Revoked`, real `Emergency stop`).
+  - `screenshots/v10_rc_live_settings.png` — Live Device Settings modal showing exact `Software (SwiftShader)` round-trip (`swift_shader`).
+  - `screenshots/v10_aetherlink_remote_desktop.png` — New AetherLink landscape Remote Desktop HUD verification (`Trackpad`, `Right-Click`, `Keyboard`, `Win`, `Clipboard`, `Disconnect`).
+  - `comparisons/competitor_visual_comparison_board.png` — 2×2 side-by-side visual comparison board against MuMuPlayer 12, LDPlayer 9 / LDMultiplayer, and OSLink / Moonlight.
+- **Lab Coordinator Safety Gate Observed Live:** `aether-lab status --json` reported `RobloxPlayerBeta.exe` active, `host_cpu_pct: 84.2%` (`> 70.0%` QA budget), and `driver_hold_blocks_hw_qa: true`; per the Host Stability Directive, **zero Android guest VMs were spawned while the user was gaming**. Running Android guest, live Emulator Player stream, live Aether Home inside VM, and physical Galaxy S22 Ultra remote gaming captures remain scheduled for an approved idle software-QA / coordinated Lab Coordinator window.
 
 ---
 
 ## 8. Sign-Off Gate (Section 20)
 
-Compilation, automated tests, live zero-VM smoke checks, and cross-family AI audits (`codex gpt-6.3-astra` **PASS**) do **not** constitute final acceptance. All 32 captures, brand assets, wallpapers, comparison boards, competitor comparison matrix (`COMPETITOR_VISUAL_COMPARISON.md`), and walkthrough video (`demos/aetherdroid_v10_desktop_walkthrough.mp4`) remain pending **explicit user visual review and approval**, and Agent 4's independent `FAIL` verdict remains an active release blocker.
+Compilation, automated tests, live zero-VM smoke checks, and cross-family AI audits (`codex gpt-6.3-astra` **PASS**, `0 P0`, `0 P1`) do **not** constitute final acceptance. All 40 captures, brand assets, wallpapers, comparison boards (`comparisons/competitor_visual_comparison_board.png` + 7 before/after boards), competitor comparison matrix (`COMPETITOR_VISUAL_COMPARISON.md`), and walkthrough video (`demos/aetherdroid_v10_desktop_walkthrough.mp4`) remain pending **explicit user visual review and approval**, and Agent 4's independent `FAIL` verdict remains an active release blocker.
