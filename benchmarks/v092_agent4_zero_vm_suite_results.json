@@ -1,0 +1,387 @@
+{
+  "timestamp_utc": "2026-12-28T13:43:42.755308+00:00",
+  "suite": "agent4_zero_vm_combined_candidate_regression",
+  "vm_launched": false,
+  "binaries": {
+    "aetherdroidd.exe": "ee7afc2f8c7856bc",
+    "AetherDroid-Setup.exe": "1f4f2397d28ae1df"
+  },
+  "overall_pass": true,
+  "protocol_and_security_fuzzer": {
+    "total_vectors": 29,
+    "daemon_crashes": 0,
+    "http_500_responses": 0,
+    "health_after_fuzz_http": 200,
+    "checks": {
+      "zero_daemon_crashes": true,
+      "zero_http_500_responses": true,
+      "health_200_after_fuzz": true,
+      "file_push_unc_403": true,
+      "file_push_forward_slash_403": true,
+      "file_push_nt_prefix_403": true,
+      "macro_ssrf_raw_rejected_4xx": true,
+      "macro_ssrf_valid_schema_rejected_400": true,
+      "apk_install_gui_alias_not_422": true
+    },
+    "passed": true,
+    "vectors": [
+      {
+        "vector": "unauth_invalid_token_nullbyte",
+        "http": 400,
+        "daemon_alive": true,
+        "snippet": ""
+      },
+      {
+        "vector": "unauth_oversized_bearer",
+        "http": 401,
+        "daemon_alive": true,
+        "snippet": "{\"error\":\"unauthorized\"}"
+      },
+      {
+        "vector": "invalid_utf8_json",
+        "http": 400,
+        "daemon_alive": true,
+        "snippet": "Failed to parse the request body as JSON: name: invalid unicode code point at line 1 column 10"
+      },
+      {
+        "vector": "truncated_json",
+        "http": 400,
+        "daemon_alive": true,
+        "snippet": "Failed to parse the request body as JSON: name: EOF while parsing a string at line 1 column 12"
+      },
+      {
+        "vector": "deeply_nested_json_200",
+        "http": 422,
+        "daemon_alive": true,
+        "snippet": "Failed to deserialize the JSON body into the target type: missing field `name` at line 1 column 1201"
+      },
+      {
+        "vector": "oversized_3mb_json_body",
+        "http": 413,
+        "daemon_alive": true,
+        "snippet": "Failed to buffer the request body: length limit exceeded"
+      },
+      {
+        "vector": "invalid_uuid_traversal",
+        "http": 400,
+        "daemon_alive": true,
+        "snippet": "Invalid URL: Cannot parse `id` with value `../../api.token`: UUID parsing failed: invalid character:"
+      },
+      {
+        "vector": "invalid_uuid_sqli",
+        "http": 400,
+        "daemon_alive": true,
+        "snippet": ""
+      },
+      {
+        "vector": "negative_ram_vcpus",
+        "http": 422,
+        "daemon_alive": true,
+        "snippet": "Failed to deserialize the JSON body into the target type: vcpus: invalid value: integer `-1`, expect"
+      },
+      {
+        "vector": "zero_dim_instance",
+        "http": 201,
+        "daemon_alive": true,
+        "snippet": "{\"id\":\"b119e58b-8cf6-4c76-9a89-a3f374a2504c\",\"name\":\"z\",\"group\":null,\"tags\":[],\"backend\":\"auto\",\"ima"
+      },
+      {
+        "vector": "huge_ram_overflow",
+        "http": 201,
+        "daemon_alive": true,
+        "snippet": "{\"id\":\"75c90583-feb2-4d14-8e44-0b186226aae1\",\"name\":\"big\",\"group\":null,\"tags\":[],\"backend\":\"auto\",\"i"
+      },
+      {
+        "vector": "snapshot_name_traversal",
+        "http": 423,
+        "daemon_alive": true,
+        "snippet": "{\"error\":\"aether lab coordinator blocked launch (fail-closed): safety gate rejected operation (fail-"
+      },
+      {
+        "vector": "snapshot_name_nullbyte",
+        "http": 423,
+        "daemon_alive": true,
+        "snippet": "{\"error\":\"aether lab coordinator blocked launch (fail-closed): safety gate rejected operation (fail-"
+      },
+      {
+        "vector": "restore_snapshot_traversal",
+        "http": 400,
+        "daemon_alive": true,
+        "snippet": "{\"error\":\"snapshot_id is required\"}"
+      },
+      {
+        "vector": "file_push_unc_path",
+        "http": 403,
+        "daemon_alive": true,
+        "snippet": "{\"error\":\"blocked host file path: shared folder path rejected: UNC / device path `\\\\\\\\127.0.0.1\\\\c$\\"
+      },
+      {
+        "vector": "file_push_forward_slash_win",
+        "http": 403,
+        "daemon_alive": true,
+        "snippet": "{\"error\":\"blocked host file path: shared folder path rejected: system directory `C:/Windows/System32"
+      },
+      {
+        "vector": "file_push_nt_prefix",
+        "http": 403,
+        "daemon_alive": true,
+        "snippet": "{\"error\":\"blocked host file path: shared folder path rejected: system directory `\\\\\\\\?\\\\C:\\\\Windows\\"
+      },
+      {
+        "vector": "apk_install_non_apk_path",
+        "http": 404,
+        "daemon_alive": true,
+        "snippet": "{\"error\":\"instance not running on ADB-capable backend\"}"
+      },
+      {
+        "vector": "apk_install_gui_alias_key",
+        "http": 404,
+        "daemon_alive": true,
+        "snippet": "{\"error\":\"instance not running on ADB-capable backend\"}"
+      },
+      {
+        "vector": "batch_stop_empty_body",
+        "http": 400,
+        "daemon_alive": true,
+        "snippet": "Failed to parse the request body as JSON: EOF while parsing a value at line 1 column 0"
+      },
+      {
+        "vector": "link_complete_empty_json",
+        "http": 422,
+        "daemon_alive": true,
+        "snippet": "Failed to deserialize the JSON body into the target type: missing field `code` at line 1 column 2"
+      },
+      {
+        "vector": "link_complete_huge_code",
+        "http": 422,
+        "daemon_alive": true,
+        "snippet": "Failed to deserialize the JSON body into the target type: missing field `platform` at line 1 column "
+      },
+      {
+        "vector": "key_negative_code",
+        "http": 404,
+        "daemon_alive": true,
+        "snippet": "{\"error\":\"instance not running on ADB-capable backend\"}"
+      },
+      {
+        "vector": "touch_nan_coords",
+        "http": 400,
+        "daemon_alive": true,
+        "snippet": "Failed to parse the request body as JSON: x: expected value at line 1 column 21"
+      },
+      {
+        "vector": "touch_out_of_bounds_coords",
+        "http": 404,
+        "daemon_alive": true,
+        "snippet": "{\"error\":\"instance not running on ADB-capable backend\"}"
+      },
+      {
+        "vector": "clipboard_1mb_payload",
+        "http": 404,
+        "daemon_alive": true,
+        "snippet": "{\"error\":\"instance not running\"}"
+      },
+      {
+        "vector": "macro_ssrf_webhook",
+        "http": 422,
+        "daemon_alive": true,
+        "snippet": "Failed to deserialize the JSON body into the target type: steps[0]: missing field `op` at line 1 col"
+      },
+      {
+        "vector": "macro_ssrf_webhook_valid_schema",
+        "http": 400,
+        "daemon_alive": true,
+        "snippet": "{\"error\":\"macro validation failed: webhook URL must use https:// scheme (SSRF protection)\"}"
+      },
+      {
+        "vector": "macro_empty_steps",
+        "http": 422,
+        "daemon_alive": true,
+        "snippet": "Failed to deserialize the JSON body into the target type: missing field `id` at line 1 column 27"
+      }
+    ]
+  },
+  "security_live_probe": {
+    "total": 17,
+    "passed_count": 17,
+    "failed_count": 0,
+    "passed": true,
+    "cases": [
+      {
+        "test": "api_token_owner_only_acl",
+        "passed": true,
+        "http": 0,
+        "detail": "AreAccessRulesProtected=True"
+      },
+      {
+        "test": "unauth_instances_rejected",
+        "passed": true,
+        "http": 401,
+        "detail": "{\"error\":\"unauthorized\"}"
+      },
+      {
+        "test": "aetherlink_disabled_by_default",
+        "passed": true,
+        "http": 403,
+        "detail": "{\"error\":\"AetherLink remote access is disabled by owner configuration\"}"
+      },
+      {
+        "test": "viewer_list_instances_scoped",
+        "passed": true,
+        "http": 200,
+        "detail": "visible=1"
+      },
+      {
+        "test": "viewer_cannot_touch",
+        "passed": true,
+        "http": 403,
+        "detail": "{\"error\":\"viewer role is read-only\"}"
+      },
+      {
+        "test": "controller_cannot_access_unscoped_instance",
+        "passed": true,
+        "http": 403,
+        "detail": "{\"error\":\"paired device is not authorized for this instance\"}"
+      },
+      {
+        "test": "viewer_blocked_from_link_logs",
+        "passed": true,
+        "http": 403,
+        "detail": "{\"error\":\"host administrator authorization required\"}"
+      },
+      {
+        "test": "nondesktop_viewer_blocked_from_monitors",
+        "passed": true,
+        "http": 403,
+        "detail": "{\"error\":\"paired device is not authorized for Full Desktop Mode\"}"
+      },
+      {
+        "test": "controller_blocked_from_trim",
+        "passed": true,
+        "http": 403,
+        "detail": "{\"error\":\"admin role required for destructive or administrative instance operations\"}"
+      },
+      {
+        "test": "viewer_blocked_from_host_details",
+        "passed": true,
+        "http": 403,
+        "detail": "{\"error\":\"host administrator authorization required\"}"
+      },
+      {
+        "test": "files_blocks_forward_slash_windows",
+        "passed": true,
+        "http": 403,
+        "detail": "{\"error\":\"blocked host file path: shared folder path rejected: system directory `C:/Windows/win.ini` cannot be shared wi"
+      },
+      {
+        "test": "files_blocks_win32_extended_prefix",
+        "passed": true,
+        "http": 403,
+        "detail": "{\"error\":\"blocked host file path: shared folder path rejected: system directory `\\\\\\\\?\\\\C:\\\\Windows\\\\win.ini` cannot be "
+      },
+      {
+        "test": "files_blocks_api_token_path",
+        "passed": true,
+        "http": 403,
+        "detail": "{\"error\":\"blocked host file path: shared folder path rejected: sensitive credential or internal AetherDroid path `C:\\\\Us"
+      },
+      {
+        "test": "revoked_token_rejected_immediately",
+        "passed": true,
+        "http": 401,
+        "detail": "{\"error\":\"unauthorized\"}"
+      },
+      {
+        "test": "single_wrong_code_does_not_dos_legit_pairing",
+        "passed": true,
+        "http": 200,
+        "detail": "bad=401 legit=200"
+      },
+      {
+        "test": "settings_blocks_arbitrary_data_dir_mutation",
+        "passed": true,
+        "http": 400,
+        "detail": "{\"error\":\"data_dir, images_dir, instances_dir, daemon_bind, and daemon_port are immutable at runtime\"}"
+      },
+      {
+        "test": "http_link_nonce_replay_rejected",
+        "passed": true,
+        "http": 409,
+        "detail": "first=200 replay=409 {\"error\":\"replay attack detected (nonce `agent4-nonce-001` already consumed)\"}"
+      }
+    ]
+  },
+  "installer_validation": {
+    "total": 13,
+    "passed_count": 13,
+    "failed_count": 0,
+    "passed": true,
+    "cases": [
+      {
+        "case": "clean_portable_install",
+        "passed": true,
+        "detail": "exit=0"
+      },
+      {
+        "case": "verify_intact_install",
+        "passed": true,
+        "detail": "exit=0"
+      },
+      {
+        "case": "verify_detects_corruption",
+        "passed": true,
+        "detail": "exit=1"
+      },
+      {
+        "case": "reject_self_repair",
+        "passed": true,
+        "detail": "exit=1"
+      },
+      {
+        "case": "repair_restores_integrity",
+        "passed": true,
+        "detail": "repair=0 verify=0"
+      },
+      {
+        "case": "clean_uninstall_no_leftovers",
+        "passed": true,
+        "detail": "exit=0 exists=False leftovers=[]"
+      },
+      {
+        "case": "reject_invalid_checksum",
+        "passed": true,
+        "detail": "exit=1"
+      },
+      {
+        "case": "reject_corrupted_zip",
+        "passed": true,
+        "detail": "exit=1"
+      },
+      {
+        "case": "reject_unlisted_zip_entry_with_checksums",
+        "passed": true,
+        "detail": "exit=1"
+      },
+      {
+        "case": "uninstall_blocks_manifest_traversal",
+        "passed": true,
+        "detail": "exit=1 victim_exists=True"
+      },
+      {
+        "case": "reject_empty_payload",
+        "passed": true,
+        "detail": "exit=1"
+      },
+      {
+        "case": "reject_self_supplied_in_payload_checksums",
+        "passed": true,
+        "detail": "exit=1"
+      },
+      {
+        "case": "uninstall_purge_data_clears_aetherdroid_localappdata",
+        "passed": true,
+        "detail": "inst=0 uninst=0 target_exists=False"
+      }
+    ]
+  }
+}

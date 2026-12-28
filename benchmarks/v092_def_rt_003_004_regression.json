@@ -1,0 +1,106 @@
+{
+  "timestamp_utc": "2026-12-28T13:43:44.488812+00:00",
+  "policy_requested": "safe_software_qa",
+  "binaries": {
+    "aether-lab.exe": "f4ccef33ebbadabb",
+    "aetherdroidd.exe": "ee7afc2f8c7856bc"
+  },
+  "lab_gate": {
+    "emergency_stop_active": false,
+    "active_gaming_processes": [
+      "RobloxPlayerBeta.exe"
+    ],
+    "driver_hold_blocks_hw_qa": true
+  },
+  "corpus_inventory": [
+    {
+      "defect": "DEF-RT-003",
+      "category": "native_3d",
+      "apk": "MuPDF-Native.apk",
+      "package": "com.artifex.mupdf.viewer.app",
+      "present": true,
+      "size_bytes": 17128961,
+      "expected_sha256": "18c1f0b47d89870ddbf3b93d4f4d444e479c686377c696ef54dbe0e73a7b0a0e",
+      "sha256": "18c1f0b47d89870ddbf3b93d4f4d444e479c686377c696ef54dbe0e73a7b0a0e",
+      "sha256_verified": true
+    },
+    {
+      "defect": "DEF-RT-003",
+      "category": "native_3d",
+      "apk": "Luanti-Minetest-3D.apk",
+      "package": "net.minetest.minetest",
+      "present": true,
+      "size_bytes": 43564723,
+      "expected_sha256": "6244e68e0d40caec7864b852aea1a15b8b43d650a6ea21d2e76b925b4d89dfac",
+      "sha256": "6244e68e0d40caec7864b852aea1a15b8b43d650a6ea21d2e76b925b4d89dfac",
+      "sha256_verified": true
+    },
+    {
+      "defect": "DEF-RT-003",
+      "category": "native_3d",
+      "apk": "Kodi-Media.apk",
+      "package": "org.xbmc.kodi",
+      "present": true,
+      "size_bytes": 181782325,
+      "expected_sha256": "2ced80c56809f73a21726cefc406233cc143566333cea6882af67576a0852407",
+      "sha256": "2ced80c56809f73a21726cefc406233cc143566333cea6882af67576a0852407",
+      "sha256_verified": true
+    },
+    {
+      "defect": "DEF-RT-003",
+      "category": "native_3d",
+      "apk": "LibreOffice-Viewer.apk",
+      "package": "org.documentfoundation.libreoffice",
+      "present": true,
+      "size_bytes": 90852479,
+      "expected_sha256": "17f989dca2296b7293829e37062a28ba84203fa1ad7d3ff8dee60b57d486434c",
+      "sha256": "17f989dca2296b7293829e37062a28ba84203fa1ad7d3ff8dee60b57d486434c",
+      "sha256_verified": true
+    },
+    {
+      "defect": "DEF-RT-004",
+      "category": "noarch_dex",
+      "apk": "2048-OpenSource.apk",
+      "package": "com.uberspot.a2048",
+      "present": true,
+      "size_bytes": 878975,
+      "expected_sha256": "7c66ccdf3d1fb9fd18d2a088f34bde4069c1107e4fc4b787b18012d7021df17f",
+      "sha256": "7c66ccdf3d1fb9fd18d2a088f34bde4069c1107e4fc4b787b18012d7021df17f",
+      "sha256_verified": true
+    },
+    {
+      "defect": "DEF-RT-004",
+      "category": "noarch_dex",
+      "apk": "AndorsTrail-RPG.apk",
+      "package": "com.gpl.rpg.AndorsTrail",
+      "present": true,
+      "size_bytes": 115260092,
+      "expected_sha256": "a8c755d2851fb617cd9b82d46864b1c75f9a4f443fa098a4b34124ae61577543",
+      "sha256": "a8c755d2851fb617cd9b82d46864b1c75f9a4f443fa098a4b34124ae61577543",
+      "sha256_verified": true
+    }
+  ],
+  "all_apks_present": true,
+  "all_apks_sha256_verified": true,
+  "daemon_contract_self_test": {
+    "validator_bounds_self_test_ok": true,
+    "create_http": 201,
+    "create_swift_shader_ok": true,
+    "get_instance_http": 200,
+    "instance_view_metrics_state": "stopped",
+    "instance_view_shape_ok": true,
+    "lab_start_validate_only_http": 423,
+    "lab_start_validate_only_block_reason": "active_host_gaming",
+    "expected_block_reason": "active_host_gaming",
+    "lab_start_validate_only_ok": true,
+    "vm_launched": false,
+    "passed": true
+  },
+  "vm_launched": false,
+  "status": "deferred_host_safety_gate",
+  "results": [],
+  "defer_reasons": [
+    "verify_contracts_zero_vm_mode",
+    "active_host_gaming:RobloxPlayerBeta.exe"
+  ]
+}

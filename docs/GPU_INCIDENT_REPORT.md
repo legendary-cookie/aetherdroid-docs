@@ -84,7 +84,7 @@
 
 | Check | Status | Evidence |
 | :--- | :--- | :--- |
-| Coordinator locking, symmetric GPU exclusion, stale-binary quarantine, hard-timer SW watchdog, exact process identity | **VERIFIED** | 14 `aetherdroid-lab` unit tests + live zero-VM E2E + Codex Round 3 & Round 4 reviews (`650d43d`). |
+| Coordinator locking, symmetric GPU exclusion, stale-binary quarantine, hard-timer SW watchdog, exact process identity, Phase-1+Phase-2 GPU lifecycle cooldown (`3,000 ms`), dead-snapshot reap persistence, and fail-closed runtime device-loss interlock / Quickboot invalidation | **UNIT & ZERO-VM VERIFIED** *(live HW-exit path awaits non-gaming window)* | 18 `aetherdroid-lab` + 16 `aetherdroid-backend` unit tests + live zero-VM suites + Codex risk-gate reviews. |
 | Automatic `driver_health_hold` detection from live Windows System Event Log | **VERIFIED** | Live `state.json` detected 7 events (latest `2026-12-28T09:06:45Z`) and blocks unapproved HW Vulkan QA fail-closed. |
 | Active host gaming pause (`RobloxPlayerBeta.exe`) | **VERIFIED** | Live host probe detected `ACTIVE_GAMES=1`; zero VMs launched throughout v0.9.2 session. |
 | Controlled RX 9070 XT hardware Vulkan reproduction & multi-hour soak test | **UNVERIFIED / SUSPENDED** | Requires dedicated user-approved non-gaming test window (`aether-lab approve-hw-window` + driver-hold acknowledgement) after gaming ends. **No claim is made that the RX 9070 XT driver freeze is cured until that controlled test window passes.** |

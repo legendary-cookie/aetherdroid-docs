@@ -89,8 +89,8 @@ As directed for v0.9.2, we re-evaluated whether incremental component separation
 | Requirement | Current v0.9.2 State | Repo / Artifact Reference |
 | :--- | :--- | :--- |
 | Pinned kernel + out-of-tree module commits | **DONE** | `kuloPo/Kemu-kernel@3f901503b7d4751d87915b5566e84ff1bb6b167c`, `Kemu-kernel_common-modules_virtual-device@739a8e562144e8d44d4c4ca1b7ff9cb25fd6bcee` |
-| Exact `.config` & closed-set 140/146 `.ko` inventory committed | **DONE** | `aether-os @ bd3c572` (`provenance/local-6.12.38-module-inventory.txt`, `aetheros-6.12.38.config`) |
-| Symlink-safe clean-checkout build & repack scripts | **DONE** | `aether-os @ bd3c572` (`scripts/build-aether-kernel.sh`, `scripts/repack-aetheros-kernel-images.sh`) |
+| Exact `.config`, `KERNEL_SHA256SUMS.txt` & closed-set 96 GKI / 44 Goldfish (140 unique `.ko`) inventory committed | **DONE** | `aether-os @ 663e365` (`provenance/local-6.12.38-module-inventory.txt`, `provenance/aetheros-6.12.38.config`, `provenance/KERNEL_SHA256SUMS.txt`, `provenance/CORRESPONDING_SOURCE.md`) |
+| Production inventory router (`route-kernel-modules.sh`), build script & containment-hardened GPLv2 §3 archival script (production routing over 140 synthetic `.ko` + drift rejection + exact containment messages executed in WSL Debian; fresh end-to-end clean-checkout kernel compilation & archive generation pending) | **OFFLINE-ROUTING & CONTAINMENT VERIFIED (CLEAN-CHECKOUT BUILD PENDING)** | `aether-os @ 663e365` (`scripts/build-aether-kernel.sh`, `scripts/route-kernel-modules.sh`, `scripts/repack-aetheros-kernel-images.sh`, `scripts/export-kernel-corresponding-source.sh`, `scripts/test-kernel-scripts.sh` PASS in WSL Debian) |
 | Pinned AOSP 16 QPR2 + Digitalis manifest | **DONE** | `aether-os-manifest @ f4a942a` (1,011 pinned repos) |
 | Fresh clean-checkout reproduction + hosted GPLv2 §3 source tarball alongside binary release | **PENDING (RELEASE GATE — HOLD RETAINED)** | Public binary distribution of `kernel-ranchu` and guest `.ko` modules remains **BLOCKED** until clean-checkout reproduction + corresponding-source release hosting + independent review complete. |
 
