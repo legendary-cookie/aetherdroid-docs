@@ -1,0 +1,17 @@
+{
+  "end_to_end_input_to_visible_display": {
+    "count": 0
+  },
+  "grpc_input_rtt": {
+    "count": 12,
+    "max_ms": 0.747,
+    "median_ms": 0.622,
+    "min_ms": 0.551,
+    "p95_ms": 0.747
+  },
+  "mode": "touch",
+  "shm_v2_handoff": {
+    "count": 0
+  },
+  "trials": 12
+}

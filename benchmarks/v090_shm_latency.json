@@ -1,0 +1,24 @@
+{
+  "end_to_end_input_to_visible_display": {
+    "count": 9,
+    "max_ms": 1095.279,
+    "median_ms": 246.7,
+    "min_ms": 10.398,
+    "p95_ms": 1095.279
+  },
+  "grpc_input_rtt": {
+    "count": 12,
+    "max_ms": 70.74,
+    "median_ms": 0.579,
+    "min_ms": 0.439,
+    "p95_ms": 70.74
+  },
+  "shm_v2_handoff": {
+    "count": 76,
+    "max_ms": 10.21,
+    "median_ms": 0.547,
+    "min_ms": 0.448,
+    "p95_ms": 1.248
+  },
+  "trials": 12
+}

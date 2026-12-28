@@ -1,0 +1,25 @@
+{
+  "timestamp_utc": "2026-12-28T03:44:06.9089791Z",
+  "gui_idle_startup_ms": 127.7,
+  "gui_idle_ws_mb": 96.3,
+  "gui_with_shmv2_emulator_startup_ms": 458.1,
+  "gui_with_shmv2_emulator_ws_mb": 140.8,
+  "daemon_idle_ws_mb": 25.4,
+  "daemon_active_ws_mb": 25.8,
+  "vm_visible_windows": 0,
+  "vm_qt_dlls": 0,
+  "stock_emu_procs": 0,
+  "aetheros16_warm_boot_s": 15.16,
+  "recommended_backend": "aether_runtime",
+  "s22_ultra": {
+    "serial": "USB_ADB_REDACTED",
+    "model": "SM-S908E",
+    "android_release": "14",
+    "package_version": "versionName=0.9.0",
+    "fail_closed_by_default_verified": true,
+    "scoped_instances_seen": 1,
+    "seen_state": "running",
+    "revoked_returns_401": true,
+    "phone_reverse_health_ok": false
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "timestamp_utc": "2026-12-28T03:37:17.4208068Z",
+  "snapshot_restore": {
+    "instance_id": "4e92409e-366c-4ac3-b20d-379a01412f95",
+    "snapshot_id": "097eddee-b453-4e73-b0b3-0feab59bd1a9",
+    "snapshot_name": "v090_verified_snap",
+    "snapshot_size_bytes": 3781033984,
+    "restore_elapsed_s": 17.74,
+    "restore_response": {
+      "filename": "v090_verified_snap_097eddeeb4534e73b0b30feab59bd1a9.qcow2",
+      "name": "v090_verified_snap",
+      "restored": true,
+      "snapshot_id": "097eddee-b453-4e73-b0b3-0feab59bd1a9"
+    },
+    "post_restore_boot_s": 18.24,
+    "post_restore_selinux": "Enforcing",
+    "post_restore_aether_home": "package:/product/app/AetherHome/AetherHome.apk",
+    "passed": true
+  },
+  "scaling": [
+    {
+      "vm_count": 1,
+      "stock_emu_count": 0,
+      "qt_dll_count": 0,
+      "total_vm_ws_mb": 3096.1,
+      "total_vm_private_mb": 3707.1,
+      "avg_vm_ws_mb": 3096.1,
+      "avg_vm_private_mb": 3707.1,
+      "daemon_ws_mb": 23.2,
+      "host_used_gb": 19.34,
+      "host_free_gb": 11.78,
+      "host_total_gb": 31.12,
+      "daemon_ping_median_ms": 0.95,
+      "vms": [
+        {
+          "pid": 31256,
+          "ws_mb": 3096.1,
+          "private_mb": 3707.1
+        }
+      ],
+      "guests": [
+        {
+          "serial": "emulator-5564",
+          "meminfo": "MemTotal:        2527520 kB\r\nMemFree:           57852 kB\r\nMemAvailable:    1350924 kB",
+          "virtio_balloon_loaded": true,
+          "virtio_balloon_line": "virtio_balloon         28672  0"
+        }
+      ],
+      "tier": "1x",
+      "cold_boot_s": [
+        22.64
+      ]
+    },
+    {
+      "vm_count": 2,
+      "stock_emu_count": 0,
+      "qt_dll_count": 0,
+      "total_vm_ws_mb": 6142.9,
+      "total_vm_private_mb": 7292.9,
+      "avg_vm_ws_mb": 3071.4,
+      "avg_vm_private_mb": 3646.4,
+      "daemon_ws_mb": 23.3,
+      "host_used_gb": 21.78,
+      "host_free_gb": 9.34,
+      "host_total_gb": 31.12,
+      "daemon_ping_median_ms": 0.88,
+      "vms": [
+        {
+          "pid": 27088,
+          "ws_mb": 3047.9,
+          "private_mb": 3592.0
+        },
+        {
+          "pid": 31256,
+          "ws_mb": 3095.0,
+          "private_mb": 3700.9
+        }
+      ],
+      "guests": [
+        {
+          "serial": "emulator-5564",
+          "meminfo": "MemTotal:        2527520 kB\r\nMemFree:          140516 kB\r\nMemAvailable:    1423508 kB",
+          "virtio_balloon_loaded": true,
+          "virtio_balloon_line": "virtio_balloon         28672  0"
+        },
+        {
+          "serial": "emulator-5566",
+          "meminfo": "MemTotal:        2527520 kB\r\nMemFree:           52188 kB\r\nMemAvailable:    1342768 kB",
+          "virtio_balloon_loaded": true,
+          "virtio_balloon_line": "virtio_balloon         28672  0"
+        }
+      ],
+      "tier": "2x",
+      "cold_boot_s": [
+        21.94
+      ]
+    },
+    {
+      "vm_count": 4,
+      "stock_emu_count": 0,
+      "qt_dll_count": 0,
+      "total_vm_ws_mb": 12237.1,
+      "total_vm_private_mb": 14686.6,
+      "avg_vm_ws_mb": 3059.3,
+      "avg_vm_private_mb": 3671.6,
+      "daemon_ws_mb": 24.0,
+      "host_used_gb": 28.22,
+      "host_free_gb": 2.9,
+      "host_total_gb": 31.12,
+      "daemon_ping_median_ms": 0.76,
+      "vms": [
+        {
+          "pid": 8572,
+          "ws_mb": 3111.8,
+          "private_mb": 3746.3
+        },
+        {
+          "pid": 27088,
+          "ws_mb": 2998.5,
+          "private_mb": 3544.2
+        },
+        {
+          "pid": 31256,
+          "ws_mb": 3028.9,
+          "private_mb": 3687.8
+        },
+        {
+          "pid": 32692,
+          "ws_mb": 3097.9,
+          "private_mb": 3708.3
+        }
+      ],
+      "guests": [
+        {
+          "serial": "emulator-5564",
+          "meminfo": "MemTotal:        2527520 kB\r\nMemFree:          240428 kB\r\nMemAvailable:    1520828 kB",
+          "virtio_balloon_loaded": true,
+          "virtio_balloon_line": "virtio_balloon         28672  0"
+        },
+        {
+          "serial": "emulator-5566",
+          "meminfo": "MemTotal:        2527520 kB\r\nMemFree:          252284 kB\r\nMemAvailable:    1519588 kB",
+          "virtio_balloon_loaded": true,
+          "virtio_balloon_line": "virtio_balloon         28672  0"
+        },
+        {
+          "serial": "emulator-5568",
+          "meminfo": "MemTotal:        2527520 kB\r\nMemFree:           75240 kB\r\nMemAvailable:    1342756 kB",
+          "virtio_balloon_loaded": true,
+          "virtio_balloon_line": "virtio_balloon         28672  0"
+        },
+        {
+          "serial": "emulator-5570",
+          "meminfo": "MemTotal:        2527520 kB\r\nMemFree:           69260 kB\r\nMemAvailable:    1351992 kB",
+          "virtio_balloon_loaded": true,
+          "virtio_balloon_line": "virtio_balloon         28672  0"
+        }
+      ],
+      "tier": "4x",
+      "cold_boot_s": [
+        24.19,
+        0.04
+      ]
+    }
+  ],
+  "orphans_after_cleanup": 0
+}
