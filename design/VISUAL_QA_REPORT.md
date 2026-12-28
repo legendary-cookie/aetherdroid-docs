@@ -128,6 +128,26 @@ An independent cross-family review was executed via OpenAI Codex (`gpt-6.3-astra
 
 ---
 
-## 7. Sign-Off Gate (Section 20)
+## 7. Pass 4 Final Integration, Agent 4 Resolutions & Zero-VM Live-Daemon E2E Verification
 
-Compilation, automated tests, and visual QA / cross-family AI audits do **not** constitute final acceptance. All 19 desktop captures, brand assets, wallpapers, and interactive 3-direction concept board (`design/concepts/index.html`) are ready for **explicit user visual review and approval**.
+Following Agent 4's independent audit (`DEFECT_REGISTER.md` / `VISUAL_QA_REPORT.md`) and Agent 2 Phase 3 (`feat/phase3-consumer-completion`), we completed a 4th QA pass covering **32 total verified captures** (23 desktop + 9 Android Skia Compose), 7 before/after comparison boards, a 15-slide `505.1 KB` walkthrough MP4, and a **zero-VM live-daemon E2E smoke test** (isolated port `49891`, disposable temp data dir, 0 VMs / 0 Vulkan workloads launched):
+
+| New / Refreshed Pass 4 Capture | Verification Scope | Visual Audit Result |
+|---|---|---|
+| `screenshots/v10_desktop_live_daemon_devices.png` | **REAL Live `aetherdroidd` Daemon** (no `--qa-fixture`) | **PASS** — Renders live created `AetherPad-Live` & `AetherOS-QA-SW` instances, live `All/Main/QA` group pills, zero fixture badge, and Agent 1's live `driver_health_hold` banner read directly from `%LOCALAPPDATA%\AetherDroid\lab-coordinator\state.json` |
+| `screenshots/v10_desktop_remote_scopes.png` | `DEF-UI-010` Remote Pairing Scopes | **PASS** — Fluent `"Devices accessible to paired phone"` checklist sending `allowed_instances` |
+| `screenshots/v10_desktop_tools_sync.png` | Agent 2 Multi-Instance Synchronizer + `DEF-UI-007` | **PASS** — Master/Sync/Pause/Release all controls inside Direction C Fluent rows |
+| `screenshots/v10_desktop_tools_macros.png` | Agent 2 Visual Macro Editor (`DEF-UI-009`) | **PASS** — Run, Save, speed selector, loop stepper, and step delete controls |
+| `screenshots/v10_desktop_devices_dark_1280x720.png` | Fixture Honesty | **PASS** — Explicit `"Offline QA fixture"` titlebar tag; removed fake installed GMS claim |
+| `screenshots/v10_desktop_images_dark.png` | `DEF-ABI-001` & Honest GMS Badges | **PASS** — 64-bit-only ABI notice; honest `No Google Play` badges |
+| `screenshots/v10_aetherlink_home_font150.png` | 150% Font Scale Crowding Fix | **PASS** — 18dp circular green running dot (`semantics { contentDescription = "Running" }`) leaves >95% of thumbnail clear |
+| `screenshots/v10_aether_home_horizon_landscape.png` | Aether Home Fallback Icons | **PASS** — Category-matched adaptive squircle icons replace identical robot placeholders while prioritizing real `PackageManager` icons |
+
+- **Final Verified Release Binary:** `AetherDroid.exe` (`7.61 MB`, SHA-256 `888EA97F4657E50085421236AB216F8B9E9C3913CCEBABC52D743EEBA076F73A`).
+- **Live Zero-VM Daemon E2E Smoke Test (`127.0.0.1:49891`, 0 VMs):** Verified live `/api/v1/images` (`13` entries), `/api/v1/instances` creation with `swift_shader` (caught & fixed a real `swiftshader` → `swift_shader` / `opengles` → `open_gl_es` GUI wire-serialization bug!), `DEF-UI-003` `/api/v1/audit` wrapped `entries`, `DEF-UI-007` `/api/v1/instances/batch/stop` HTTP 200, `DEF-UI-008` `/install-apk` `{"path": ...}` non-422 deserialization, `DEF-UI-010` scoped controller pairing & HTTP 200 RBAC filtering, and `/api/v1/macros` CRUD.
+
+---
+
+## 8. Sign-Off Gate (Section 20)
+
+Compilation, automated tests, live zero-VM smoke checks, and cross-family AI audits (`codex gpt-6.3-astra` **PASS**) do **not** constitute final acceptance. All 32 captures, brand assets, wallpapers, comparison boards, competitor comparison matrix (`COMPETITOR_VISUAL_COMPARISON.md`), and walkthrough video (`demos/aetherdroid_v10_desktop_walkthrough.mp4`) remain pending **explicit user visual review and approval**, and Agent 4's independent `FAIL` verdict remains an active release blocker.

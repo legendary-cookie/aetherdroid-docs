@@ -60,3 +60,12 @@ Computed strictly via WCAG 2.1 relative luminance formula against the exact RGB 
 - **Safe-Area & Display Cutout Insets:** `statusBarsPadding()`, `navigationBarsPadding()`, and `displayCutoutPadding()` enforced across Home, Devices, Sessions, Settings, Remote Gaming, and Remote Desktop (zero nav-bar collision with `VIEW`/`MENU` or punch-hole collision with `L1/L2/R1/R2`).
 - **Dynamic Wallpaper Contrast (`Aether Home`):** Automatically switches clock, search pill, dock, and icon labels between crisp dark ink (`#141923` on `Aether Glacier`) and luminous white with soft drop shadow (on `Horizon`, `Obsidian`, `Dusk`).
 - **Semantic Labeling:** Every icon-only Compose control defines an explicit `contentDescription`; sensitive pairing tokens use `PasswordVisualTransformation()`.
+
+---
+
+## 5. Pass 4 Remediation of Agent 4 Accessibility Findings (`DEF-UI-006` / `006b` & 150% Font Scale)
+
+- **Custom Desktop Primitives (`crates/aetherdroid-gui/src/components.rs`):** Every custom-painted Fluent control (`primary_button`, `secondary_button`, `subtle_button`, `danger_button`, `circle_action_button`, `toggle_switch`, `fluent_checkbox`, `segmented_control`, `numeric_stepper`, `fluent_slider_f32`/`fluent_slider_u32`, `fluent_search_field` clear button, `fluent_dropdown` trigger & option items, `tab_strip`, `rail_nav_item`, `filter_pill`, and `context_menu_item`) now explicitly emits `egui::WidgetInfo` (`WidgetInfo::labeled`, `WidgetInfo::selected`, `WidgetInfo::slider`), renders a shared 2px WCAG 2.4.7 `paint_focus_ring(...)`, and supports full keyboard activation (`Space`, `Enter`, and `ArrowLeft`/`ArrowRight` with a guaranteed `>= 1` integer step on `fluent_slider_u32` so small ranges like `2..=12 GB` RAM adjust cleanly).
+- **Android 150% System Font Scaling (`aetherlink-android/MainActivity.kt`):** At `LocalDensity.current.fontScale >= 1.25f`, the Quick Resume thumbnail status indicator automatically adapts from a text pill to an 18dp circular high-contrast green dot badge with explicit `Modifier.semantics { contentDescription = "Running" }`, eliminating thumbnail crowding (verified in `screenshots/v10_aetherlink_home_font150.png`).
+- **Android Guest Semantics (`aether-home/MainActivity.kt`):** App grid icons expose explicit `Modifier.semantics { contentDescription = app.label }` alongside category-matched adaptive squircle fallback icons when `app.icon == null`.
+- **Cross-Family Verification:** Confirmed **PASS** by independent `codex gpt-6.3-astra` review (`P1-03` closed).

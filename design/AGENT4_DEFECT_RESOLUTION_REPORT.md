@@ -43,7 +43,7 @@
 
 | Surface | Agent 2 Feature Integrated | Preservation & Verification |
 |---|---|---|
-| **Desktop (`crates/aetherdroid-gui`)** | Multi-Instance Synchronizer (`Master`, `Sync` followers, `Pause`, `Release all` `/sync/release-all`), Visual Macro Runner/Speed/Loops/Delete, Keymap Gamepad Deadzone slider (`0.05..0.35`), Snapshot List/Restore | Preserved cleanly inside Direction C Fluent components; `cargo clippy -D warnings` (0 warnings), **13/13 Rust unit tests PASS**; final `AetherDroid.exe` SHA-256 `CFB48F95BDD7D43B4F272342CCBD958029FB8CFB7AA95773DF79730BE20014DC` |
+| **Desktop (`crates/aetherdroid-gui`)** | Multi-Instance Synchronizer (`Master`, `Sync` followers, `Pause`, `Release all` `/sync/release-all`), Visual Macro Runner/Speed/Loops/Delete, Keymap Gamepad Deadzone slider (`0.05..0.35`), Snapshot List/Restore | Preserved cleanly inside Direction C Fluent components; `cargo clippy -D warnings` (0 warnings), **14/14 Rust unit tests PASS**; final `AetherDroid.exe` SHA-256 `888EA97F4657E50085421236AB216F8B9E9C3913CCEBABC52D743EEBA076F73A` |
 | **Android Guest (`aether-home`)** | Imported Agent 2's modular `IconPackParser`, `LauncherModels`, `AppShortcutProvider`, `WorkspaceRepository`, `WidgetHostController`, and `LauncherCoreTest` | Both `LauncherCoreTest` and `AetherHomeVisualTest` **PASS** (`:app:testDebugUnitTest :app:assembleDebug`) |
 | **Mobile (`aetherlink-android`)** | Imported Agent 2's `AetherLinkApi` (`sendMultiTouch`, `releaseInputs`, `sendGamepad`, `reportStreamQuality`), `H264StreamPlayer` (low-latency MediaCodec + `CodecRecoveryPolicy`), dedicated non-cancellable single-threaded FIFO `inputQueue`, and `CodecRecoveryPolicyTest` | `CodecRecoveryPolicyTest`, `StreamMathTest`, and `AetherLinkVisualTest` all **PASS** while retaining View-Only safety guards, cutout padding, and clamped layout editor |
 
@@ -61,7 +61,14 @@
 
 ---
 
-## 5. Remaining External / Coordinated Verification Items
+## 5. Zero-VM Live-Daemon E2E Verification & Live Coordinator Alignment
+- **Agent 1 Live Coordinator (`schema_version: 1`) Alignment (`lab_safety.rs`):** Verified against live `%LOCALAPPDATA%\AetherDroid\lab-coordinator\state.json` and `approved_runtimes.json` — parses nested `emergency_stop: { active, reason }`, `driver_health_hold: { active, reason }`, `hw_vulkan_qa_suspended`, `hw_approval_window`, and `quarantined_stale_binaries` (unit-tested in `parses_agent1_live_schema_v1_state_and_quarantined_binaries`).
+- **Live Zero-VM Daemon Smoke Test (`127.0.0.1:49891`, disposable temp dir, 0 VMs):**
+  - Caught & fixed a real `GraphicsBackend` wire-serialization bug (`"swiftshader"` → `"swift_shader"`, `"opengles"` → `"open_gl_es"`, and `serde_json::to_value` in `DeviceSettingsState::from_instance`), guarded by new `modals.rs` regression assertions.
+  - Verified live HTTP responses: `/api/v1/images` (`13` items), `/api/v1/instances` creation (`swift_shader`), `DEF-UI-003` `/api/v1/audit` wrapped `entries`, `DEF-UI-007` `/batch/stop` HTTP 200, `DEF-UI-008` `/install-apk` `{"path": ...}` non-422 deserialization, `DEF-UI-010` `/link/pair` + `/link/complete` scoped controller token HTTP 200 (`visible count=1`), and `/api/v1/macros` CRUD.
+  - Captured real live-daemon screenshot `screenshots/v10_desktop_live_daemon_devices.png` showing created instances and Agent 1's live `driver_health_hold` safety banner with zero `--qa-fixture` flags.
+
+## 6. Remaining External / Coordinated Verification Items
 1. **Live Integrated Daemon E2E Run:** Requires coordinated testing against Agent 1 + Agent 2's merged daemon binary under the Aether Lab Coordinator (validated software QA path first; hardware Vulkan remains suspended pending user-approved test window).
 2. **Physical Galaxy S22 Ultra (`R5CT43RHBYV`) Capture:** Deferred until coordinated with Agent 2 so active testing on the physical phone is not overwritten.
 3. **Human Visual Acceptance:** Mandatory user sign-off pending review of all refreshed screenshots, comparison boards, and walkthrough video.
