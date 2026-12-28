@@ -59,7 +59,7 @@ We evaluated four concrete engineering options against exact build-graph evidenc
 
 Executed `aether-os/scripts/export-kernel-corresponding-source.sh` (`aether-os @ 663e365`) against clean pinned Git checkouts in WSL Debian (`0` dirty lines in both `Kemu-kernel` and `Kemu-kernel_common-modules_virtual-device`):
 
-- **Output Bundle:** `/root/aether-kernel-corresponding-source` (`239 MB` total, **`11/11` `sha256sum -c CORRESPONDING_SOURCE_SHA256SUMS.txt` PASS**)
+- **Published GitHub Corresponding-Source Release:** `https://github.com/legendary-cookie/aether-os/releases/tag/kernel-v6.12.38-aetheros-r1` (`239 MB` source-only release, all 12 files uploaded, **`11/11` `sha256sum -c CORRESPONDING_SOURCE_SHA256SUMS.txt` PASS**)
 - **Verified Checksums:**
   - `Kemu-kernel-3f901503b7d4.tar.gz`: `db225a1138e950145767b51591a5853c75722418b9bb09f222fecd4fbb42e667`
   - `Kemu-virtual-device-739a8e562144.tar.gz`: `69f9cda30cfd9bc98ac711db1d3b1089f2b2529812c69b0a515c05c3a1c9af3e`
@@ -69,4 +69,4 @@ Executed `aether-os/scripts/export-kernel-corresponding-source.sh` (`aether-os @
   - `build-aether-kernel.sh`: `1071c799c00da9c3d3699d1d94cab2a4cbfafeba80dc86034643fc641834f9b5`
   - `route-kernel-modules.sh`: `61d0c1e7c152a497e9b6bbab24f906be51386fbf16c3b1c1ee2aeeb1681c457d`
   - `repack-aetheros-kernel-images.sh`: `aacb4679114e268fdd060d0ecfe22ae71c329d1aea82568b4121e08265b4f903`
-- **Remaining Step Before Public Kernel Binary Hosting:** Mirror this verified 239 MB corresponding-source tarball alongside any future public binary release asset (GitHub Release / immutable mirror) and run a fresh clean-checkout compilation pass to confirm byte-comparable `kernel-ranchu` + 140 `.ko` output.
+- **Remaining Step Before Public Kernel Binary Hosting:** Run a fresh clean-checkout compilation pass against `kernel-v6.12.38-aetheros-r1` to confirm byte-comparable `kernel-ranchu` + 140 `.ko` output and complete legal sign-off alongside the `crosvm` VMM transition. Public binary redistribution hold remains active.
