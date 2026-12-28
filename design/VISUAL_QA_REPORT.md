@@ -75,22 +75,35 @@ Visual inspection of Pass 1 screenshots caught **4 real rendering defects** that
 
 ---
 
-## 5. Android Guest (`Aether Home`) & Mobile (`AetherLink Android`) Verification Status
+## 5. Android Guest (`Aether Home`) & Mobile (`AetherLink Android`) Visual QA (9/9 Real Skia Compose Captures)
 
 Per **Section 3 (Workspace Isolation)**, active shared Android targets observed on the host (`emulator-5580` `AetherPad_Pro` and physical `R5CT43RHBYV` Samsung Galaxy S22 Ultra) were **intentionally kept untouched** so Agent 1's active AetherOS guest session and Agent 2's AetherLink PR #1 testing were never interrupted or overwritten.
 
-### Verified Build, Asset & Static QA Checks
-1. **Aether Home (`aetherdroid/aether-home/`, Kotlin + Jetpack Compose):**
-   - Gradle `:app:testDebugUnitTest :app:assembleDebug` → **PASS** (`15.68 MB` APK).
-   - Installed 4 original 16:9 tablet wallpapers (`wallpaper_aether_horizon.jpg`, `wallpaper_aether_glacier.jpg`, `wallpaper_aether_obsidian.jpg`, `wallpaper_aether_dusk.jpg`) in `res/drawable-nodpi/`.
-   - Dynamic light/dark wallpaper contrast scrims (`Horizon`/`Obsidian`/`Dusk` vs light `Glacier`), unified `IconShape` adaptive masking (`Squircle`/`Circle`/`Rounded`), frosted borderless dock & search pill, portrait/landscape responsive grid, `System Tools` folder, and Launcher3 fallback preserved.
-2. **AetherLink Android (`aetherlink-android/`, Kotlin + Jetpack Compose):**
-   - Gradle `:app:testDebugUnitTest :app:assembleDebug` → **PASS** (`15.10 MB` APK).
-   - Removed heavy outlined card stacks and internal `H.264 HW` jargon from consumer rows; moved `LIVE` pill to bottom-left; added auto-hiding top session pill with edge pull handle; added `displayCutoutPadding()` + `navigationBarsPadding()` to landscape gamepad (`L1/L2/R1/R2/VIEW/MENU/sticks/ABXY`) and desktop input bar; added `KB + Mouse` mode and per-game Controller Layout Editor (`Size`, `Opacity`, `ARPG`/`FPS`/`Reset`).
+Instead, we added repeatable **Robolectric 4.14.1 Native Graphics (`@GraphicsMode(NATIVE)`) Jetpack Compose visual regression test suites** (`AetherHomeVisualTest.kt` and `AetherLinkVisualTest.kt`) to render, assert, and capture **9 real Android Skia-rendered screenshots** across tablet landscape, phone portrait, light/dark wallpapers, home customization modal, multi-instance 2-column grid, 150% system font scale, and landscape remote gaming + Controller Layout Editor:
 
-### Pending Coordinated Live Device Visual Verification
-- **Aether Home live guest capture:** Schedule on a dedicated AetherOS 16 image/AVD once Agent 1 & Agent 2 merge their engine/integration PRs.
-- **AetherLink physical Galaxy S22 Ultra (`R5CT43RHBYV`) capture:** Schedule coordinated portrait, landscape, display cutout, gesture navigation, and font-scale (100%–200%) captures once Agent 2's `aetherlink-android` PR #1 is coordinated with our design branch.
+| Capture File | Viewport / Mode | Visual Audit Result |
+|---|---|---|
+| `screenshots/v10_aether_home_horizon_landscape.png` | 1280×720 Tablet · Horizon | **PASS** — Flowing Horizon wallpaper, crisp clock, frosted search & floating dock, `System Tools` folder |
+| `screenshots/v10_aether_home_glacier_light.png` | 1280×720 Tablet · Glacier Light | **PASS** — Automatic high-contrast dark text & frosted light search/dock on bright wallpaper |
+| `screenshots/v10_aether_home_customize_modal.png` | 1280×720 Tablet · Settings Modal | **PASS** — 4 wallpaper swatches, grid/shape/size presets, scrollable dialog, Launcher3 fallback button |
+| `screenshots/v10_aether_home_portrait_dusk.png` | 412×915 Portrait · Dusk | **PASS** — Clean 4-column responsive portrait grid & floating dock |
+| `screenshots/v10_aetherlink_home_dark.png` | 412×915 Phone · Dark | **PASS** — Borderless flat cards, calm host strip, bottom-left `● RUNNING` badge, zero `H.264 HW` jargon |
+| `screenshots/v10_aetherlink_home_light.png` | 412×915 Phone · Light | **PASS** — Crisp `#F4F6F9`/`#FFFFFF` Fluent light surfaces & `#0066CC` primary actions |
+| `screenshots/v10_aetherlink_devices_grid.png` | 412×915 Phone · 2-Col Grid | **PASS** — Multi-instance cards, `All/Running/Stopped` filters, `10s` refresh chip, batch action footer |
+| `screenshots/v10_aetherlink_home_font150.png` | 412×915 Phone · **150% Font Scale** | **PASS** — Caught 2-line wrapping on Quick Resume subtitle in Pass 1; tightened copy + `maxLines = 1` ellipsis; verified zero clipping |
+| `screenshots/v10_aetherlink_gaming_landscape.png` | 915×412 Landscape · Gamepad + Editor | **PASS** — Cutout-safe `L1/L2/R1/R2`, concentric analog stick, color-coded `ABXY`, frosted Layout Editor (`Size`, `Opacity`, `ARPG`/`FPS`/`Reset`) |
+
+### Side-by-Side Before/After Comparisons & Recorded Walkthrough
+- **7 Before (v0.8.0) vs. After (v1.0) Comparison Boards (`design/comparisons/`):**
+  - `before_after_desktop_devices_dark.png`, `before_after_desktop_devices_light.png`, `before_after_desktop_settings.png`, `before_after_desktop_emulator.png`
+  - `before_after_aether_home.png`, `before_after_aetherlink_home.png`, `before_after_aetherlink_devices.png`
+- **Recorded Desktop Walkthrough Video (`design/demos/`):**
+  - `aetherdroid_v10_desktop_walkthrough.mp4` (`1280×720`, H.264, `351.2 KB` — cycles through real GPU renders of dark/light/grid device manager, Images, Create, Settings, Arrange, Tools/Agent, Emulator Player, Keymapping, and 8-state Showcase).
+- **Android 13+ Vector Adaptive & Monochrome Icons:**
+  - Installed in both `aether-home/app/src/main/res/mipmap-anydpi-v26/` and `aetherlink-android/app/src/main/res/mipmap-anydpi-v26/`, verified by Gradle `:app:assembleDebug` (`aether-home` `15.68 MB`, `aetherlink-android` `15.10 MB`).
+
+### Pending Coordinated Physical Device Visual Sign-Off
+- Live captures on physical Samsung Galaxy S22 Ultra (`R5CT43RHBYV`) and live AetherOS 16 VM (`emulator-5580`) remain scheduled for coordinated QA once Agent 1 & Agent 2 merge their active branches so active sessions are never disrupted.
 
 ---
 
