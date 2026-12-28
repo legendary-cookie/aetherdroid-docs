@@ -1,0 +1,175 @@
+{
+  "timestamp_utc": "2026-12-28T12:31:47.097591+00:00",
+  "vm_launched": false,
+  "binaries": {
+    "aetherdroidd.exe": "49bc3bf4965ddc2b",
+    "AetherDroid-Setup.exe": "1f4f2397d28ae1df"
+  },
+  "static_checks": {
+    "def_sec_001_grpc_token_enabled": {
+      "aether_runtime_has_token_flag": true,
+      "aosp_backend_has_token_flag": true,
+      "pass": true
+    },
+    "def_sec_011_serial_redacted": {
+      "pass": true
+    },
+    "def_sec_010_no_hardcoded_user_paths_in_crates": {
+      "hits": [],
+      "pass": true
+    }
+  },
+  "installer_checks": {
+    "def_sec_006_unlisted_zip_rejected": {
+      "exit_code": 1,
+      "unlisted_extracted": false,
+      "legit_extracted_on_fail": false,
+      "matched_unlisted_error": true,
+      "pass": true
+    },
+    "p1_11_missing_checksums_fails_closed": {
+      "exit_code": 1,
+      "dest_created": false,
+      "pass": true
+    },
+    "def_pkg_003_clean_uninstall": {
+      "install_exit": 0,
+      "uninstall_exit": 0,
+      "dest_dir_exists_after_uninstall": false,
+      "leftovers": [],
+      "pass": true
+    }
+  },
+  "security_checks": {
+    "def_sec_007_api_token_dacl": {
+      "are_access_rules_protected": "True",
+      "pass": true
+    },
+    "p0_4_exclusive_data_dir_lock": {
+      "second_daemon_failed_closed": true,
+      "exit_code": 1,
+      "pass": true
+    },
+    "p2_3_agent_status_requires_auth": {
+      "http": 401,
+      "pass": true
+    },
+    "def_sec_002_path_validation": {
+      "probes": {
+        "forward_slash_windows": {
+          "http": 403,
+          "pass": true,
+          "body": "{\"error\":\"blocked host file path: shared folder path rejected: system directory `C:/Windows/win.ini` cannot be shared wi"
+        },
+        "nt_device_prefix": {
+          "http": 403,
+          "pass": true,
+          "body": "{\"error\":\"blocked host file path: shared folder path rejected: system directory `\\\\\\\\?\\\\C:\\\\Windows\\\\win.ini` cannot be "
+        },
+        "daemon_api_token": {
+          "http": 403,
+          "pass": true,
+          "body": "{\"error\":\"blocked host file path: shared folder path rejected: sensitive credential or internal AetherDroid path `C:\\\\Us"
+        },
+        "directory_recursive_push": {
+          "http": 403,
+          "pass": true,
+          "body": "{\"error\":\"blocked host file path: shared folder path rejected: file push strictly requires a regular non-symlink file (d"
+        }
+      },
+      "pass": true
+    },
+    "def_sec_003_pairing_and_replay": {
+      "wrong_code_http": 401,
+      "legit_code_after_wrong_http": 200,
+      "first_nonce_http": 200,
+      "replayed_nonce_http": 409,
+      "pass": true
+    },
+    "def_sec_004_rbac_and_trim": {
+      "viewer_link_logs_http": 403,
+      "viewer_link_monitors_http": 403,
+      "viewer_host_http": 403,
+      "viewer_images_http": 403,
+      "controller_trim_http": 403,
+      "admin_trim_stopped_http": 409,
+      "pass": true
+    },
+    "codex_r1_rbac_hardening": {
+      "encoded_uuid_http": 403,
+      "scoped_admin_batch_out_of_scope_http": 403,
+      "paired_admin_restore_http": 403,
+      "pass": true
+    },
+    "def_sec_009_010_settings_and_ssrf": {
+      "settings_data_dir_mutate_http": 400,
+      "macro_ssrf_http": 400,
+      "pass": true
+    }
+  },
+  "gui_contract_checks": {
+    "def_ui_008_path_http": 404,
+    "def_ui_008_alias_http": 404,
+    "def_ui_007_batch_stop_json_http": 200,
+    "def_ui_003_audit_entries_count": 10,
+    "def_ui_010_scoped_controller_list_count": 1,
+    "def_ui_010_scoped_controller_get_http": 200,
+    "pass": true
+  },
+  "data_integrity_checks": {
+    "test_4a_concurrent_8x_backup": {
+      "http_statuses": [
+        200,
+        409,
+        409,
+        409,
+        409,
+        409,
+        409,
+        409
+      ],
+      "http_200_count": 1,
+      "unique_zip_files_on_disk": 1,
+      "valid_zip_count": 1,
+      "pass": true
+    },
+    "test_4b_backup_restore_safety": {
+      "corrupt_restore_http": 400,
+      "corrupt_restore_alias_http": 400,
+      "unrelated_zip_restore_http": 400,
+      "wrong_instance_restore_http": 400,
+      "other_instance_preserved": true,
+      "other_instance_deleted_http": 204,
+      "original_preserved_after_corrupt": true,
+      "valid_restore_http": 200,
+      "valid_restore_body": "{\"ok\":true,\"path\":\"\\\\\\\\?\\\\<USER_HOME>\\\\AppData\\\\Local\\\\Temp\\\\aether-v092-daemon-yw79ny0g\\\\backups\\\\instance_4466b",
+      "valid_restore_byte_exact": true,
+      "pass": true
+    },
+    "test_4d_concurrent_16x_mutation": {
+      "created_201_count": 16,
+      "persisted_after_restart": 17,
+      "expected_total": 17,
+      "pass": true
+    },
+    "test_4c_fail_closed_registry": {
+      "readonly_write_http": 500,
+      "mem_count_after_readonly_fail": 17,
+      "bak_recovery_file_present": true,
+      "truncated_startup_failed_closed": true,
+      "truncated_original_preserved": true,
+      "quarantine_files_after_trunc": [
+        "instances.json.corrupt.20261228-123150-31e347f6"
+      ],
+      "garbage_startup_failed_closed": true,
+      "garbage_original_preserved": true,
+      "quarantine_files_after_garb": [
+        "instances.json.corrupt.20261228-123150-31e347f6",
+        "instances.json.corrupt.20261228-123151-e994f484"
+      ],
+      "pass": true
+    }
+  },
+  "overall_pass": true,
+  "failed_checks": []
+}

@@ -2,7 +2,8 @@
 
 **Status:** **PUBLIC BINARY REDISTRIBUTION OF `aether-runtime` AND `kernel-ranchu` REMAINS BLOCKED (SOURCE-BUILD ONLY)**  
 **Guest Kernel GPLv2 §3 Gate:** **BLOCKED FOR PUBLIC BINARY REDISTRIBUTION (GATE UNRESOLVED)** *(local source compilation + live boot of Linux `6.12.38-android16-aetheros+` + 140 unique `.ko` modules / 146 staged placements verified; public binary distribution remains strictly prohibited until a fresh clean-checkout end-to-end reproduction and complete GPLv2 §3 corresponding-source archive are published alongside release binaries)*.  
-**Host Rust Binaries (`AetherDroid.exe`, `aetherdroidd.exe`, `aetherdroid.exe`, `AetherLink` APK, `AetherHome` APK):** **PERMISSIVE WORKSPACE (NO GPL LINKAGE)** *(Apache-2.0 / MIT / BSD / ISC / Unicode-3.0 / MPL-2.0 crates audited via `Cargo.lock` and `osv-scanner`; isolated across OS process boundaries; full per-artifact release SBOM required before external binary publication)*.
+**Host Rust Binaries (`AetherDroid.exe`, `aetherdroidd.exe`, `aetherdroid-cli.exe`, `aether-lab.exe`, `AetherDroid-Setup.exe`):** **PERMISSIVE RUST WORKSPACE (NO GPL LINKAGE)** *(Apache-2.0 / MIT / BSD / ISC / Unicode-3.0 / MPL-2.0 crates audited via `Cargo.lock` and `osv-scanner`; isolated across OS process boundaries; full per-artifact release SBOM required before external binary publication)*.  
+**Android Companion & Guest APKs (`AetherLink` APK, `AetherHome` APK):** **SEPARATE GRADLE/MAVEN DEPENDENCY AUDIT REQUIRED** *(not covered by Rust `Cargo.lock`; dedicated Gradle dependency/license report and SBOM must be generated per APK before any external binary distribution)*.
 
 ---
 
@@ -61,3 +62,35 @@ Earlier v0.9.0 notes suggested that removing or externalizing Apache-2.0 gRPC mi
 | **AOSP `AetherOS 16` guest partition notices** | Exported under `legal/android/` | Preserved & updated for source-built kernel + `aether_x86_64` rebuild. |
 | **`aether-vm-x86_64.exe` GPL-2.0-only ↔ Apache-2.0 static linkage** | Disclosed as gRPC-only gate | **Full 567-target build-graph audit completed:** Proven to affect 413 Apache-2.0 targets (not just gRPC). Public binary redistribution remains **strictly BLOCKED (source-build only)** pending v1.0 migration to pure-permissive `crosvm`/Rust WHPX or pure-GPL upstream QEMU. |
 | **Google Play / GMS proprietary binaries** | `gms_count=0`, zero GMS redistributed | **Verified Clean:** Zero proprietary Google APKs or `libndk_translation.so` redistributed; documented lawful paths in `docs/GOOGLE_PLAY_AND_MICROG_EVALUATION.md`. |
+
+---
+
+## 4. v0.9.2 Licensing Progression, `DEF-LIC-002` Metadata Correction & Evaluation of Incremental Separation vs. VMM Migration
+
+### 4.1 Evaluation: Incremental Component Separation vs. Compatible Maintained VMM Architecture (`DEF-LIC-001`)
+
+As directed for v0.9.2, we re-evaluated whether incremental component separation inside `aether-runtime-src` (`external/qemu` @ `8164c21`) could clear the GPL-2.0-only ↔ Apache-2.0 static-linkage gate before committing to a full VMM migration:
+
+1. **Why Incremental Process Separation Inside QEMU 2.12 Cannot Clear the Gate Alone:**
+   - Moving gRPC (`grpc++`, `android-grpc-services-stack`, `netsim`) out-of-process removes ~180 CMake targets, **but leaves >70 core Apache-2.0 libraries statically linked directly into `aether-vm-x86_64.exe`** (`android-emu`, `android-emu-base`, `android-emu-avd`, `aemu-ui-headless`, `aemu-gl-bridge`, `msvc-posix-compat`, `emulator-libext4_utils`, `emulator-libsparse`, `emulator-libkeymaster3`) and into `aether-qemu-img.exe`.
+   - Re-implementing all >70 AOSP `android-emu` / `msvc-posix-compat` libraries in GPL-2.0-only C would duplicate years of upstream QEMU/AOSP plumbing without eliminating legacy QEMU 2.12 maintenance debt.
+2. **Recommended Path Forward (v1.0 Architecture):**
+   - **Primary Candidate — Permissive `crosvm` (BSD-3-Clause) + `gfxstream` (Apache-2.0/BSD-3-Clause, with `FFMPEG` disabled):** Eliminates GPL-2.0-only QEMU 2.12 completely, aligns with Google Play Games for PC's Windows WHPX + `crosvm` + `gfxstream` architecture, and keeps the entire host VMM permissive (BSD-3-Clause / Apache-2.0 / MIT).
+   - **Secondary Candidate — Clean Upstream QEMU 9.x/10.x (pure GPL-2.0-only + MIT/BSD/LGPL-2.1, zero Apache-2.0 static archives) + `virglrenderer` (MIT) + `ANGLE` (BSD-3-Clause):** Viable if full GPLv2 §3 corresponding source is published for QEMU and every linked library.
+   - **Decision for v0.9.2:** **Do NOT initiate an unscheduled VMM rewrite mid-milestone; retain the public binary redistribution hold on `aether-runtime` binaries (`aether-vm-x86_64.exe`, `aether-qemu-img.exe`) until the v1.0 VMM transition and independent legal review complete.**
+
+### 4.2 `DEF-LIC-002` — Upstream `NOTICE.csv` Metadata Audit & Cygwin/e2fsprogs Note
+
+- **`regex-win32` Metadata Correction:** Upstream AOSP `external/qemu` CMake generates `runtime/aether-runtime/NOTICE.csv` line 43 labeling `regex` (`android/third_party/regex-win32/NOTICE`) as `BSD-4-Clause`. Direct inspection of `runtime/aether-runtime/NOTICE.txt:4159` confirms the actual license text is Henry Spencer's permissive `regex` license (*"Copyright 1992, 1993, 1994, 1997 Henry Spencer. All rights reserved."* — zero BSD-4-Clause advertising clause, GPL-2.0-compatible). Tracked for CMake notice correction in `aether-runtime` alongside `vcredist` redistribution terms.
+- **Bundled `bin64/` `e2fsprogs` + `cygwin1.dll` (`NOTICE.csv:24`):** Inherited `e2fsck.exe`, `resize2fs.exe`, `tune2fs.exe`, and `cygwin1.dll` carry GPL-2.0-only / LGPL-3.0-or-later (Cygwin) corresponding-source obligations; they are **excluded from public binary redistribution** under the existing runtime binary hold.
+
+### 4.3 Guest Kernel (`kernel-ranchu` `6.12.38`) GPLv2 §3 Corresponding-Source Checklist
+
+| Requirement | Current v0.9.2 State | Repo / Artifact Reference |
+| :--- | :--- | :--- |
+| Pinned kernel + out-of-tree module commits | **DONE** | `kuloPo/Kemu-kernel@3f901503b7d4751d87915b5566e84ff1bb6b167c`, `Kemu-kernel_common-modules_virtual-device@739a8e562144e8d44d4c4ca1b7ff9cb25fd6bcee` |
+| Exact `.config` & closed-set 140/146 `.ko` inventory committed | **DONE** | `aether-os @ bd3c572` (`provenance/local-6.12.38-module-inventory.txt`, `aetheros-6.12.38.config`) |
+| Symlink-safe clean-checkout build & repack scripts | **DONE** | `aether-os @ bd3c572` (`scripts/build-aether-kernel.sh`, `scripts/repack-aetheros-kernel-images.sh`) |
+| Pinned AOSP 16 QPR2 + Digitalis manifest | **DONE** | `aether-os-manifest @ f4a942a` (1,011 pinned repos) |
+| Fresh clean-checkout reproduction + hosted GPLv2 §3 source tarball alongside binary release | **PENDING (RELEASE GATE — HOLD RETAINED)** | Public binary distribution of `kernel-ranchu` and guest `.ko` modules remains **BLOCKED** until clean-checkout reproduction + corresponding-source release hosting + independent review complete. |
+
