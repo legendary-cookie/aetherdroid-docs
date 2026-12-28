@@ -48,7 +48,8 @@ Runtime Vulkan / gfxstream configuration in `aetherdroid` `origin/main` (`5128ad
 | Artifact Path | Present | Size | Last Modified | SHA-256 |
 |---|---|---|---|---|
 | `cargo-target\release\AetherDroid.exe` (pre-hardening build) | Replaced | `7.45 MB` | `2026-12-28T14:59:13` | `6FF25A5854859E5F99CB1E0835673C477660BD559074BDB408541CD3F3B6D254` |
-| `cargo-target\release\AetherDroid.exe` (post-hardening fail-closed build) | Yes | `7.50 MB` | `2026-12-28T17:34:00` | `9B90359C7E45217A451791455C8F74158F13300814769716CFD6FB153ACBE045` |
+| `cargo-target\release\AetherDroid.exe` (post-hardening fail-closed build) | Superseded | `7.50 MB` | `2026-12-28T17:34:00` | `9B90359C7E45217A451791455C8F74158F13300814769716CFD6FB153ACBE045` |
+| `cargo-target\release\AetherDroid.exe` (final integrated + Codex P0/P1 hardened build) | Yes | `7.61 MB` | `2026-12-28T17:59:57` | `CFB48F95BDD7D43B4F272342CCBD958029FB8CFB7AA95773DF79730BE20014DC` |
 | `cargo-target\release\aetherdroidd.exe` / `aetherdroid-daemon.exe` | **Absent** | — | — | Not built in Agent 3 workspace |
 | `aether-vm-x86_64.exe` / QEMU / gfxstream runtime | **Absent** | — | — | Not built or launched in Agent 3 workspace |
 
