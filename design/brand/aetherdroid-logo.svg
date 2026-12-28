@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1B2230"/>
+      <stop offset="100%" stop-color="#0F141E"/>
+    </linearGradient>
+    <linearGradient id="wingL" x1="18" y1="14" x2="36" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#58B8FF"/>
+      <stop offset="100%" stop-color="#1B7EE8"/>
+    </linearGradient>
+    <linearGradient id="wingR" x1="32" y1="14" x2="48" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2E9BFF"/>
+      <stop offset="100%" stop-color="#0F5BB8"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bg)" stroke="#2A3548" stroke-width="1.5"/>
+  <!-- Folded Architectural Prism 'A' -->
+  <path d="M32 13L15.5 49H23.2L32 28.6L35.4 36.8H26.4L23.7 42.8H38L40.8 49H48.5L32 13Z" fill="url(#wingL)"/>
+  <path d="M32 13L48.5 49H40.8L32 28.6V13Z" fill="url(#wingR)"/>
+</svg>
