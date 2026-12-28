@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AetherDroid — Product Design Exploration (Directions A, B, C)</title>
+<style>
+  :root {
+    --chrome: #0E1116; --canvas: #12151B; --surface: #191D25; --elev: #202530;
+    --hover: #252B37; --hair: #232834; --border: #2E3545;
+    --text: #F2F5F9; --sec: #B8C2D1; --muted: #8792A4;
+    --accent: #2E9BFF; --accent-fg: #081018; --online: #34D399; --warn: #F5B942;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: #0A0C10; color: var(--text); line-height: 1.45; padding: 28px;
+  }
+  header { max-width: 1280px; margin: 0 auto 24px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid var(--hair); padding-bottom: 18px; }
+  h1 { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+  .sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .tabs { display: inline-flex; background: var(--surface); border: 1px solid var(--hair); border-radius: 8px; padding: 3px; gap: 4px; }
+  .tab { background: transparent; border: none; color: var(--sec); padding: 7px 14px; border-radius: 6px; font-size: 13px; font-weight: 500; cursor: pointer; }
+  .tab.active { background: var(--accent); color: var(--accent-fg); font-weight: 600; }
+  .wrap { max-width: 1280px; margin: 0 auto; }
+  .dir-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 18px; margin-bottom: 28px; }
+  .card { background: var(--surface); border: 1px solid var(--hair); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+  .card.selected { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(46,155,255,.35); }
+  .card-head { padding: 14px 16px; border-bottom: 1px solid var(--hair); display: flex; justify-content: space-between; align-items: center; }
+  .badge { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 4px; background: rgba(46,155,255,.16); color: #7CC8FF; }
+  .badge.muted { background: var(--elev); color: var(--muted); }
+  .card-body { padding: 14px 16px; font-size: 12.5px; color: var(--sec); flex: 1; }
+  .mock-shell { background: var(--canvas); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-top: 12px; box-shadow: 0 12px 32px rgba(0,0,0,.45); }
+  .titlebar { height: 34px; background: var(--chrome); border-bottom: 1px solid var(--hair); display: flex; align-items: center; justify-content: space-between; padding: 0 12px; font-size: 12px; }
+  .win-dots { display: flex; gap: 12px; color: var(--muted); font-size: 11px; }
+  .app-body { display: flex; min-height: 250px; }
+  .rail { width: 54px; background: var(--chrome); border-right: 1px solid var(--hair); padding: 10px 4px; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+  .rail-item { width: 44px; height: 38px; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 9px; color: var(--muted); position: relative; }
+  .rail-item.on { background: var(--surface); color: var(--text); }
+  .rail-item.on::before { content: ""; position: absolute; left: 1px; top: 9px; bottom: 9px; width: 3px; border-radius: 2px; background: var(--accent); }
+  .main { flex: 1; padding: 12px 14px; }
+  .actbar { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .btn-p { background: var(--accent); color: var(--accent-fg); border: none; border-radius: 6px; padding: 5px 11px; font-size: 11.5px; font-weight: 600; }
+  .btn-s { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; font-size: 11.5px; }
+  .search { margin-left: auto; background: #141820; border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px; font-size: 11px; color: var(--muted); width: 120px; }
+  .row { display: flex; align-items: center; gap: 10px; padding: 8px 6px; border-bottom: 1px solid var(--hair); }
+  .row:last-child { border-bottom: none; }
+  .thumb { width: 56px; height: 32px; border-radius: 5px; background: linear-gradient(135deg,#182232,#0E131B); border: 1px solid var(--hair); position: relative; flex-shrink: 0; }
+  .thumb.live { background: linear-gradient(135deg,#1A3352,#0F1D2E); }
+  .dot { width: 7px; height: 7px; border-radius: 999px; background: var(--online); position: absolute; right: 4px; bottom: 4px; }
+  .row-meta { flex: 1; min-width: 0; }
+  .row-name { font-size: 12.5px; font-weight: 600; color: var(--text); display: flex; align-items: center; gap: 6px; }
+  .row-spec { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .play { width: 26px; height: 26px; border-radius: 999px; background: var(--hover); color: var(--text); display: grid; place-items: center; font-size: 10px; }
+  .play.live { background: rgba(52,211,153,.16); color: var(--online); }
+  .table-row { display: grid; grid-template-columns: 18px 1fr 68px 54px 48px; gap: 6px; align-items: center; padding: 6px 4px; border-bottom: 1px solid var(--hair); font-size: 11px; }
+  .surface-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 18px; }
+  .emu-stage { background: #07090D; height: 196px; display: flex; }
+  .emu-screen { flex: 1; background: radial-gradient(circle at 75% 75%, rgba(46,155,255,.22), transparent 55%), linear-gradient(155deg,#10141C,#172030); padding: 14px; display: flex; flex-direction: column; justify-content: space-between; }
+  .emu-rail { width: 34px; background: var(--chrome); border-left: 1px solid var(--hair); display: flex; flex-direction: column; align-items: center; padding: 8px 0; gap: 9px; font-size: 10px; color: var(--muted); }
+  .dock { align-self: center; background: rgba(20,24,33,.72); border: 1px solid rgba(255,255,255,.1); border-radius: 14px; padding: 5px 10px; display: flex; gap: 8px; }
+  .app-sq { width: 22px; height: 22px; border-radius: 6px; }
+  .phone-frame { width: 230px; margin: 8px auto 0; background: #101319; border: 2px solid #2A3140; border-radius: 22px; overflow: hidden; padding: 12px; }
+  .landscape-frame { width: 100%; height: 170px; background: linear-gradient(135deg,#0D131D,#182334); border: 2px solid #2A3140; border-radius: 16px; position: relative; margin-top: 8px; padding: 10px 18px; display: flex; flex-direction: column; justify-content: space-between; }
+  .pad-pill { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); background: rgba(14,17,22,.78); border: 1px solid rgba(255,255,255,.12); border-radius: 999px; padding: 3px 10px; font-size: 10px; color: var(--sec); }
+  .stick { width: 48px; height: 48px; border-radius: 999px; border: 1.5px solid rgba(46,155,255,.65); background: rgba(16,20,28,.45); display: grid; place-items: center; }
+  .stick::after { content: ""; width: 20px; height: 20px; border-radius: 999px; background: rgba(242,245,249,.75); }
+  .abxy { display: grid; grid-template-columns: repeat(3,18px); grid-template-rows: repeat(3,18px); gap: 2px; }
+  .abxy span { width: 18px; height: 18px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.45); display: grid; place-items: center; font-size: 8.5px; font-weight: 600; background: rgba(16,20,28,.5); }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>AetherDroid Product Design Exploration</h1>
+      <div class="sub">Zero-CDN editable design concept board comparing Directions A, B, and C across Desktop, AetherOS Home, and AetherLink Mobile</div>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab active" onclick="showTab('directions', this)">3 Design Directions</button>
+      <button class="tab" onclick="showTab('surfaces', this)">Selected Direction C — All 7 Surfaces</button>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section id="tab-directions">
+      <div class="dir-grid">
+        <article class="card">
+          <div class="card-head"><strong>Direction A — MuMu Minimal</strong><span class="badge muted">Consumer Calm</span></div>
+          <div class="card-body">
+            Ultra-quiet single-column consumer device list with spacious 16:9 previews, minimal top bar, and secondary actions inside overflow menus. Best for 1–3 instances; slower for heavy multi-instance batch operations.
+            <div class="mock-shell">
+              <div class="titlebar"><span>AetherDroid</span><span class="win-dots">— □ ×</span></div>
+              <div class="app-body">
+                <div class="rail"><div class="rail-item on">Dev</div><div class="rail-item">Link</div><div class="rail-item">Tool</div></div>
+                <div class="main">
+                  <div class="actbar"><button class="btn-p">+ New</button><span class="search">Search…</span></div>
+                  <div class="row"><div class="thumb live"><span class="dot"></span></div><div class="row-meta"><div class="row-name">AetherOS-Gaming</div><div class="row-spec">Running · Android 16</div></div><div class="play live">▶</div></div>
+                  <div class="row"><div class="thumb"></div><div class="row-meta"><div class="row-name">AFK-Farm-1</div><div class="row-spec">Stopped · Android 16</div></div><div class="play">▶</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head"><strong>Direction B — LDPlayer Power</strong><span class="badge muted">High Density</span></div>
+          <div class="card-body">
+            LDMultiplayer-inspired compact tabular rows with persistent checkboxes, always-visible batch bar, and inline specs. Fastest for 8–12 farming instances; denser and more utility-like for casual users.
+            <div class="mock-shell">
+              <div class="titlebar"><span>AetherDroid Multi-Instance</span><span class="win-dots">— □ ×</span></div>
+              <div class="app-body">
+                <div class="main">
+                  <div class="actbar"><button class="btn-p">+ Add</button><button class="btn-s">Start All</button><button class="btn-s">Arrange</button><button class="btn-s">Sync</button></div>
+                  <div class="table-row" style="color:var(--muted);font-weight:600"><span>☑</span><span>Instance</span><span>OS</span><span>Profile</span><span>Action</span></div>
+                  <div class="table-row"><span>☑</span><span>AetherOS-Gaming</span><span>A16</span><span>4C/4G</span><span style="color:var(--online)">Open</span></div>
+                  <div class="table-row"><span>☑</span><span>AFK-Farm-1</span><span>A16</span><span>2C/2G</span><span>Start</span></div>
+                  <div class="table-row"><span>☐</span><span>AFK-Farm-2</span><span>A16</span><span>2C/2G</span><span>Start</span></div>
+                  <div class="table-row"><span>☐</span><span>SDK-Play-15</span><span>A15</span><span>4C/4G</span><span>Start</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card selected">
+          <div class="card-head"><strong>Direction C — Refined Hybrid</strong><span class="badge">Selected</span></div>
+          <div class="card-body">
+            Combines MuMuPlayer's calm, border-free consumer clarity with LDPlayer's multi-instance power via progressive disclosure (contextual batch bar on selection), native Windows 11 DWM rounded chrome, and first-class Images navigation.
+            <div class="mock-shell">
+              <div class="titlebar"><span><strong>AetherDroid</strong></span><span class="win-dots">— □ ×</span></div>
+              <div class="app-body">
+                <div class="rail"><div class="rail-item on">Dev</div><div class="rail-item">Img</div><div class="rail-item">Link</div><div class="rail-item">Tool</div></div>
+                <div class="main">
+                  <div class="actbar"><button class="btn-p">+ New</button><button class="btn-s">Clone</button><button class="btn-s">Arrange</button><span class="search">Search…</span></div>
+                  <div class="row"><div class="thumb live"><span class="dot"></span></div><div class="row-meta"><div class="row-name">AetherOS-Gaming <span style="font-size:10px;color:var(--online)">● Running · Mindustry</span></div><div class="row-spec">AetherOS 16 · 4 Cores · 4 GB · 1280×720</div></div><div class="play live">▣</div></div>
+                  <div class="row"><div class="thumb"></div><div class="row-meta"><div class="row-name">SDK-Play-15 <span style="font-size:10px;color:var(--muted)">Stopped</span></div><div class="row-spec">Android 15 · SDK Play · 4 Cores · 4 GB</div></div><div class="play">▶</div></div>
+                  <div class="row"><div class="thumb"></div><div class="row-meta"><div class="row-name">AFK-Farm-1 <span style="font-size:10px;color:var(--muted)">Stopped</span></div><div class="row-spec">AetherOS 16 Lite · 2 Cores · 2 GB</div></div><div class="play">▶</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="tab-surfaces" class="hidden">
+      <div class="surface-grid">
+        <article class="card">
+          <div class="card-head"><strong>1. Emulator Player Window</strong><span class="badge">94%+ Display Canvas</span></div>
+          <div class="card-body">
+            Single 34px title bar (optional 60 FPS, zero raw gRPC jargon), auto-hiding customizable right toolbar, zero duplicated Android nav bar.
+            <div class="mock-shell">
+              <div class="titlebar"><span>AetherOS-Gaming <span style="color:var(--muted);margin-left:6px">60 FPS</span></span><span class="win-dots">Fit · ⌖ · — □ ×</span></div>
+              <div class="emu-stage">
+                <div class="emu-screen">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start">
+                    <div><div style="font-size:24px;font-weight:300">14:20</div><div style="font-size:10px;color:var(--sec)">Mon, 28 Dec</div></div>
+                    <div style="background:rgba(25,29,37,.7);padding:4px 10px;border-radius:999px;font-size:10px;color:var(--sec)">Search apps</div>
+                  </div>
+                  <div class="dock">
+                    <span class="app-sq" style="background:#2E9BFF"></span>
+                    <span class="app-sq" style="background:#34D399"></span>
+                    <span class="app-sq" style="background:#F5B942"></span>
+                    <span class="app-sq" style="background:#455068"></span>
+                  </div>
+                </div>
+                <div class="emu-rail"><span>⌨</span><span>🎮</span><span>◎</span><span>📷</span><span>🔊</span><span>⚙</span><span>⋯</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head"><strong>2. 9-Category Device Settings</strong><span class="badge">Zero Clipping</span></div>
+          <div class="card-body">
+            Responsive viewport-clamped height, borderless grouped settings rows with 1px inner hairlines, explicit amber restart banner on dirty hardware edits.
+            <div class="mock-shell" style="padding:12px">
+              <div style="display:flex;gap:12px">
+                <div style="width:110px;border-right:1px solid var(--hair);padding-right:8px;font-size:11.5px;display:flex;flex-direction:column;gap:4px">
+                  <div style="background:var(--surface);padding:5px 8px;border-radius:5px;border-left:3px solid var(--accent);color:var(--text);font-weight:600">Performance</div>
+                  <div style="padding:5px 8px;color:var(--muted)">Display</div>
+                  <div style="padding:5px 8px;color:var(--muted)">Sound</div>
+                  <div style="padding:5px 8px;color:var(--muted)">Network</div>
+                  <div style="padding:5px 8px;color:var(--muted)">Device Model</div>
+                </div>
+                <div style="flex:1;font-size:11.5px">
+                  <div style="background:var(--surface);border-radius:7px;padding:8px 10px">
+                    <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--hair)"><span>Graphics renderer</span><span style="color:var(--sec)">Vulkan ▾</span></div>
+                    <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--hair)"><span>CPU cores</span><span style="color:var(--sec)">− 4 cores +</span></div>
+                    <div style="display:flex;justify-content:space-between;padding:5px 0"><span>Memory allocation</span><span style="color:var(--sec)">− 4 GB +</span></div>
+                  </div>
+                  <div style="margin-top:8px;color:var(--warn);font-size:11px">● Restart device to apply hardware changes</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head"><strong>3. AetherLink Mobile Home</strong><span class="badge">OSLink-Class</span></div>
+          <div class="card-body">
+            Tonal M3 cards with zero harsh box outlines and zero raw encoder strings (shows "HD · 60 FPS · 12 ms").
+            <div class="phone-frame">
+              <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;margin-bottom:10px"><span>AetherLink</span><span style="color:var(--muted)">🔔  +</span></div>
+              <div style="background:var(--surface);border-radius:10px;padding:9px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+                <div><div style="font-size:11.5px;font-weight:600">Gaming PC</div><div style="font-size:10px;color:var(--online)">● Online · 12 ms</div></div>
+                <span style="background:rgba(46,155,255,.16);color:#7CC8FF;padding:4px 8px;border-radius:999px;font-size:10px;font-weight:600">Desktop</span>
+              </div>
+              <div style="background:var(--surface);border-radius:10px;overflow:hidden">
+                <div style="height:64px;background:linear-gradient(135deg,#18304D,#0E1520);position:relative;padding:6px">
+                  <span style="position:absolute;left:6px;bottom:6px;background:rgba(14,17,22,.8);color:var(--online);font-size:9px;padding:2px 6px;border-radius:999px">● LIVE</span>
+                </div>
+                <div style="padding:8px 10px;display:flex;justify-content:space-between;align-items:center">
+                  <div><div style="font-size:11.5px;font-weight:600">AetherOS-Gaming</div><div style="font-size:10px;color:var(--muted)">HD · 60 FPS · 12 ms</div></div>
+                  <div class="play live" style="width:24px;height:24px">▶</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head"><strong>4. AetherLink Landscape Gaming</strong><span class="badge">Safe-Area Protected</span></div>
+          <div class="card-body">
+            Auto-hiding top session pill, sculpted dual sticks + D-pad + ABXY + L1/L2/R1/R2, full display-cutout & nav-bar clearance, and live Layout Editor.
+            <div class="landscape-frame">
+              <div class="pad-pill">● 720p · 60 FPS · 12 ms  |  Gamepad  |  Edit</div>
+              <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--sec)">
+                <span>L1  L2</span><span>R2  R1</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:6px">
+                <div class="stick"></div>
+                <div style="display:flex;gap:8px;font-size:9px;color:var(--sec)"><span style="background:rgba(16,20,28,.6);padding:3px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.2)">VIEW</span><span style="background:rgba(16,20,28,.6);padding:3px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.2)">MENU</span></div>
+                <div class="abxy">
+                  <i></i><span style="border-color:#F5B942">Y</span><i></i>
+                  <span style="border-color:#2E9BFF">X</span><i></i><span style="border-color:#FB7185">B</span>
+                  <i></i><span style="border-color:#34D399">A</span><i></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+<script>
+function showTab(id, btn) {
+  document.getElementById('tab-directions').classList.toggle('hidden', id !== 'directions');
+  document.getElementById('tab-surfaces').classList.toggle('hidden', id !== 'surfaces');
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
